@@ -37,7 +37,7 @@
   z-index: 1;
   width: 620px;
   height: 620px;
-  opacity: var(--hero-mandala-opacity);
+  opacity: 1;
   pointer-events: none;
   user-select: none;
   display: none;

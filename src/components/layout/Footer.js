@@ -1,13 +1,16 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { Cinzel_Decorative } from 'next/font/google';
 import './footer.css';
 import { siteConfig } from '@/config/site';
 import { getTelUrl, getWhatsAppUrl, getDisplayPhone } from '@/lib/contact';
-import LogoMark from '@/components/ui/LogoMark';
 import { useLanguage } from '@/context/LanguageContext';
+
+const brandFont = Cinzel_Decorative({ weight: '700', subsets: ['latin'], display: 'swap', variable: '--font-astro-brand' });
 
 const socialPlatforms = [
   { key: 'instagram', label: 'Instagram' },
@@ -86,12 +89,20 @@ export default function Footer() {
     };
   }, [pathname]);
 
-  const services = [
-    { label: t('nav.servicesDropdown.astrology', 'Vedic Astrology'), href: '/services/astrology' },
-    { label: t('nav.servicesDropdown.vastu', 'Vastu Dosha'), href: '/services/vastu-dosha' },
-    { label: t('nav.servicesDropdown.pindDan', 'Pind Dan, Gaya'), href: '/services/pind-dan-gaya' },
-    { label: t('nav.servicesDropdown.medicalAstrology', 'Medical Astrology'), href: '/services/medical-astrology' },
-    { label: t('nav.servicesDropdown.kundli', 'Kundli Reading'), href: '/services/kundli-reading' },
+  const services = language === 'hi' ? [
+    { label: 'कुंडली पठन', href: '/services/kundli-reading' },
+    { label: 'वैदिक ज्योतिष', href: '/services/astrology' },
+    { label: 'चिकित्सा ज्योतिष', href: '/services/medical-astrology' },
+    { label: 'अनुष्ठान/ हवन/ यज्ञ', href: '/contact' },
+    { label: 'पिंड दान (गया)', href: '/services/pind-dan-gaya' },
+    { label: 'वास्तु दोष', href: '/services/vastu-dosha' },
+  ] : [
+    { label: 'Kundli Reading', href: '/services/kundli-reading' },
+    { label: 'Vedic Astrology', href: '/services/astrology' },
+    { label: 'Medical Astrology', href: '/services/medical-astrology' },
+    { label: 'Anushthan/ Havan/ Yagya', href: '/contact' },
+    { label: 'Pind Daan (Gaya)', href: '/services/pind-dan-gaya' },
+    { label: 'Vastu Dosh', href: '/services/vastu-dosha' },
   ];
 
   const quickLinks = [
@@ -101,7 +112,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer ref={footerRef} className="site-footer" aria-label="Site footer">
+    <footer ref={footerRef} className={`${brandFont.variable} site-footer`} aria-label="Site footer">
       <div className="container">
         <div className="site-footer__intro">
           <span className="site-footer__eyebrow">{t('practitionerName', siteConfig.practitionerName)}</span>
@@ -128,7 +139,7 @@ export default function Footer() {
               <span className="site-footer__contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.6-4.6A9 9 0 1 1 21 11.5Z" /><path d="M8 8c0 4 2 6 6 7l2-2-3-1-1 1-2-2 1-1-1-3Z" /></svg>
               </span>
-              <span><span className="site-footer__contact-label">WhatsApp</span><strong>+{siteConfig.whatsapp.replace(/\D/g, '')}</strong></span>
+              <span><span className="site-footer__contact-label">WhatsApp</span><strong>Quick Replies</strong></span>
               <span className="site-footer__arrow" aria-hidden="true">↗</span>
             </a>
           )}
@@ -150,7 +161,7 @@ export default function Footer() {
         <div className="site-footer__bar">
           <div className="site-footer__identity">
             <Link href="/" className="site-footer__brand" aria-label={`${siteConfig.businessName} homepage`}>
-              <LogoMark size={38} />
+              <Image src="/astroacharya_golden_logo.png" alt="" width={38} height={38} />
               <span>{siteConfig.businessName}</span>
             </Link>
             <p>&copy; {year} {siteConfig.businessName}. {t('footer.rightsReserved', 'All rights reserved.')}</p>
@@ -181,7 +192,12 @@ export default function Footer() {
             {services.map((service) => <Link key={service.href} href={service.href}>{service.label}</Link>)}
           </nav>
           <div className="site-footer__fine-print">
-            <p>{t('footer.developedBy', 'Designed & developed by DYNAMIQ.')}</p>
+            <p>
+              {language === 'hi' ? 'डिज़ाइन और विकास: ' : 'Designed & developed by '}
+              <a href="https://animeshraghav.vercel.app/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+                ANIMESH RAGHAV
+              </a>.
+            </p>
           </div>
         </div>
         </div>

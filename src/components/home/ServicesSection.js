@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import astrologyMascot from '../../../public/images/astrologer-mascots/vedic-astrology.png';
 import vastuMascot from '../../../public/images/astrologer-mascots/vastu-dosh.png';
-import pindDanMascot from '../../../public/images/astrologer-mascots/pind-daan.png';
+import pindDaanMascot from '../../../public/images/astrologer-mascots/pind-daan.png';
 import medicalAstrologyMascot from '../../../public/images/astrologer-mascots/medical-astrology.png';
 import kundliReadingMascot from '../../../public/images/astrologer-mascots/kundli-reading.png';
 import services from '@/data/services';
@@ -15,7 +15,7 @@ import { useLanguage } from '@/context/LanguageContext';
 const mascotImages = {
   astrology: astrologyMascot,
   'vastu-dosha': vastuMascot,
-  'pind-dan-gaya': pindDanMascot,
+  'pind-dan-gaya': pindDaanMascot,
   'medical-astrology': medicalAstrologyMascot,
   'kundli-reading': kundliReadingMascot,
 };
@@ -78,9 +78,19 @@ export default function ServicesSection({
 }) {
   const { language, t } = useLanguage();
 
+  const serviceOrder = [
+    'kundli-reading',
+    'astrology',
+    'medical-astrology',
+    'pind-dan-gaya',
+    'vastu-dosha',
+  ];
+  const orderedServices = [...services].sort(
+    (a, b) => serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id)
+  );
   const displayServices = limit
-    ? services.slice(0, limit)
-    : services;
+    ? orderedServices.slice(0, limit)
+    : orderedServices;
 
   // Hindi service content
   const hindiServiceData = {

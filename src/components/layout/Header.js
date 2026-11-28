@@ -4,19 +4,16 @@ import './header.css';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Raleway } from 'next/font/google';
+import { Cinzel_Decorative, Raleway } from 'next/font/google';
 import { siteConfig } from '@/config/site';
 import { getTelUrl, getWhatsAppUrl, getDisplayPhone } from '@/lib/contact';
 import LogoMark from '@/components/ui/LogoMark';
 import { useLanguage } from '@/context/LanguageContext';
 
 const headerFont = Raleway({ subsets: ['latin'], display: 'swap', variable: '--font-astro-header' });
+const brandFont = Cinzel_Decorative({ weight: '700', subsets: ['latin'], display: 'swap', variable: '--font-astro-brand' });
 const pageLinks = ['/panchang', '/about', '/blog', '/contact'].map((href) => siteConfig.nav.find((item) => item.href === href)).filter(Boolean);
 const pageIcons = { '/panchang': 'calendar', '/about': 'user', '/blog': 'grid', '/contact': 'chat' };
-
-// These destinations use pages already present in your supplied navigation.
-// Replace them with dedicated feature URLs when those pages are available.
-const article = (label) => `/blog?topic=${encodeURIComponent(label)}`;
 
 function buildNavigation(chatHref, callHref) {
   return [
@@ -24,10 +21,7 @@ function buildNavigation(chatHref, callHref) {
       { label: 'Chat with Astrologer', href: chatHref },
       { label: 'Call with Astrologer', href: callHref },
     ] },
-    { id: 'horoscope', label: 'Horoscope', icon: 'sun', section: 'Consult', items:
-      ['Daily Horoscope', "Tomorrow’s Horoscope", "Yesterday’s Horoscope", 'Weekly Horoscope', 'Monthly Horoscope', 'Yearly Horoscope']
-        .map((label) => ({ label, href: article(label) })),
-    },
+    { id: 'horoscope', label: 'Horoscope', icon: 'sun', section: 'Consult', href: '/#todays-horoscope' },
   ];
 }
 
@@ -135,12 +129,9 @@ export default function Header() {
 
   return (
     <>
-      <header ref={headerRef} className={`${headerFont.variable} astro-header${scrolled ? ' astro-header--scrolled' : ''}`}>
+      <header ref={headerRef} className={`${headerFont.variable} ${brandFont.variable} astro-header${scrolled ? ' astro-header--scrolled' : ''}`}>
         <div className="astro-header__inner">
           <div className="astro-header__left">
-            <button ref={menuButtonRef} type="button" className="astro-header__hamburger" aria-label="Open navigation menu" aria-expanded={isOpen} aria-controls="astro-mobile-nav" onClick={() => setIsOpen(true)}>
-              <Icon name="menu" size={22} />
-            </button>
             <Link href="/" className="astro-header__brand" aria-label={`${siteConfig.businessName} — Home`} title={siteConfig.businessName}>
               <span className="astro-header__logo"><LogoMark size={36} /></span>
               <span className="astro-header__brand-name">{siteConfig.businessName}</span>
@@ -149,6 +140,11 @@ export default function Header() {
 
           <nav className="astro-header__nav" aria-label="Main navigation">
             {navItems.map((item) => (
+              item.href ? (
+                <Link key={item.id} href={item.href} className="astro-header__nav-link">
+                  {item.label}
+                </Link>
+              ) : (
               <div key={item.id} className="astro-header__nav-item" onMouseEnter={() => setOpenMenu(item.id)} onMouseLeave={(event) => {
                 if (!event.currentTarget.contains(document.activeElement)) setOpenMenu(null);
               }} onBlur={(event) => {
@@ -173,6 +169,7 @@ export default function Header() {
                   </div>
                 </div>
               </div>
+              )
             ))}
             {pageLinks.map((item) => (
               <Link key={item.href} href={item.href} className="astro-header__nav-link" aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>
@@ -183,6 +180,9 @@ export default function Header() {
             <button type="button" className="astro-header__icon-btn astro-header__language" onClick={toggleLanguage} aria-label={language === 'en' ? 'Switch to Hindi' : 'Switch to English'} title={language === 'en' ? 'Switch to Hindi' : 'Switch to English'}>
               <span lang="hi">अ</span><span>A</span>
             </button>
+            <button ref={menuButtonRef} type="button" className="astro-header__hamburger" aria-label="Open navigation menu" aria-expanded={isOpen} aria-controls="astro-mobile-nav" onClick={() => setIsOpen(true)}>
+              <Icon name="menu" size={22} />
+            </button>
             <NavLink href={primaryCtaUrl} className="astro-header__cta" aria-label={waUrl ? 'Book Consultation on WhatsApp' : telUrl ? `Book Consultation by calling ${displayPhone || 'the astrologer'}` : 'Book Consultation'}>
               <span>Book Consultation</span><Icon name="arrow" size={14} />
             </NavLink>
@@ -190,7 +190,7 @@ export default function Header() {
         </div>
       </header>
 
-      <dialog ref={drawerRef} id="astro-mobile-nav" className={`${headerFont.variable} astro-drawer`} aria-label="Navigation menu" onCancel={closeDrawer} onClose={closeDrawer} onClick={(event) => {
+      <dialog ref={drawerRef} id="astro-mobile-nav" className={`${headerFont.variable} ${brandFont.variable} astro-drawer`} aria-label="Navigation menu" onCancel={closeDrawer} onClose={closeDrawer} onClick={(event) => {
         const bounds = event.currentTarget.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDrawer();
       }}>
@@ -211,6 +211,11 @@ export default function Header() {
               <p className="astro-drawer__section-title">{section}</p>
               <div className="astro-drawer__card">
                 {navItems.filter((item) => item.section === section).map((item) => (
+                  item.href ? (
+                    <Link key={item.id} href={item.href} className="astro-drawer__row" onClick={closeDrawer}>
+                      <span className="astro-drawer__row-icon"><Icon name={item.icon} size={16} /></span><span>{item.label}</span><Icon name="arrow" size={13} />
+                    </Link>
+                  ) : (
                   <div className="astro-drawer__group" key={item.id}>
                     <button type="button" className="astro-drawer__row" aria-expanded={mobileGroup === item.id} aria-controls={`astro-mobile-${item.id}`} onClick={() => setMobileGroup((current) => current === item.id ? null : item.id)}>
                       <span className="astro-drawer__row-icon"><Icon name={item.icon} size={16} /></span><span>{item.label}</span><Icon name="chevron" size={13} className="astro-drawer__chevron" />
@@ -219,6 +224,7 @@ export default function Header() {
                       {item.items.map((child) => <NavLink key={child.label} href={child.href} className="astro-drawer__child" onClick={closeDrawer}>{child.label}</NavLink>)}
                     </div>
                   </div>
+                  )
                 ))}
               </div>
             </div>

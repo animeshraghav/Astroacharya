@@ -1,13 +1,24 @@
-'use client';
+﻿'use client';
 
 import ContactActions from '@/components/ui/ContactActions';
 import { useLanguage } from '@/context/LanguageContext';
 
 const MANDALA_RINGS = [90, 70, 50, 30];
 const MANDALA_SPOKES = Array.from({ length: 12 }, (_, index) => index * 30);
-const MANDALA_PETALS = Array.from({ length: 8 }, (_, index) => index * 45);
+const MANDALA_PETALS = Array.from({ length: 9 }, (_, index) => index * 40);
+
+const NAVAGRAHA = [
+  ['Surya', 'surya-1.svg'], ['Chandra', 'chandra.svg'], ['Mangal', 'mangala.svg'],
+  ['Budha', 'budha.svg'], ['Guru', 'guru.svg'], ['Shukra', 'shukra.svg'],
+  ['Shani', 'shani.svg'], ['Rahu', 'rahu.svg'], ['Ketu', 'ketu.svg'],
+].map(([name, file]) => ({ name, image: `/images/planets/${file}` }));
 
 function RotatingMandala() {
+  const getPosition = (angle) => {
+    const radians = (angle * Math.PI) / 180;
+    return { x: 60 * Math.cos(radians), y: 60 * Math.sin(radians) };
+  };
+
   return (
     <div className="hero__mandala" aria-hidden="true">
       <svg
@@ -18,7 +29,13 @@ function RotatingMandala() {
         fill="none"
         focusable="false"
       >
-        <g stroke="var(--hero-mandala-color)" strokeWidth="0.7">
+        <defs>
+          {MANDALA_PETALS.map((angle, index) => {
+            const { x, y } = getPosition(angle);
+            return <clipPath key={angle} id={`planet-clip-${index}`}><circle cx={x} cy={y} r="13.5" /></clipPath>;
+          })}
+        </defs>
+        <g stroke="var(--hero-mandala-color)" strokeWidth="0.7" opacity="var(--hero-mandala-opacity)">
           {MANDALA_RINGS.map((radius) => (
             <circle key={radius} r={radius} />
           ))}
@@ -33,14 +50,14 @@ function RotatingMandala() {
             />
           ))}
           {MANDALA_PETALS.map((angle) => (
-            <circle
-              key={angle}
-              cx="60"
-              cy="0"
-              r="15"
-              transform={`rotate(${angle})`}
-            />
+            <circle key={angle} {...getPosition(angle)} r="15" />
           ))}
+        </g>
+        <g>
+          {NAVAGRAHA.map((planet, index) => {
+            const { x, y } = getPosition(MANDALA_PETALS[index]);
+            return <image key={planet.name} href={planet.image} x={x - 13.5} y={y - 13.5} width="27" height="27" preserveAspectRatio="xMidYMid meet" clipPath={`url(#planet-clip-${index})`} style={{ filter: 'none' }} />;
+          })}
         </g>
       </svg>
     </div>

@@ -137,6 +137,11 @@ export default function BackgroundMusic() {
           <span className="vinyl-tonearm" />
         </span>
       </button>
+      <span className="vinyl-notes" aria-hidden="true">
+        <span className="vinyl-note vinyl-note--one">♪</span>
+        <span className="vinyl-note vinyl-note--two">♫</span>
+        <span className="vinyl-note vinyl-note--three">♬</span>
+      </span>
       <span className="vinyl-srOnly" role="status">{caption}</span>
     </aside>
   );
