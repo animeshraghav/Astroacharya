@@ -134,3 +134,21 @@
     padding: 2rem 1.25rem;
   }
 }
+
+.horoscope-transit {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin: .25rem 0;
+}
+.horoscope-transit span {
+  background: #fff2df;
+  color: #803708;
+  border-radius: 20px;
+  font-size: .8125rem;
+  font-weight: 600;
+  padding: .32rem .8rem;
+}
+.horoscope-reading .horoscope-change { color: var(--sage); font-size: .875rem; font-weight: 600; }
+.horoscope-note { text-align: center; margin: 1rem auto 0; font-size: .8125rem; }

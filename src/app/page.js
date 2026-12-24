@@ -13,9 +13,22 @@ export const metadata = {
   description: siteConfig.description,
 };
 
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.businessName,
+  url: siteConfig.baseUrl,
+  logo: new URL('/astroacharya_golden_logo.png', siteConfig.baseUrl).href,
+  sameAs: Object.values(siteConfig.social).filter(Boolean),
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }}
+      />
       <HeroSection />
       <AboutIntroSection />
       <ServicesSection limit={5} showCTA={false} saffronBackground compact />

@@ -22,7 +22,7 @@ async function checkLayouts(page, routes, width) {
       }
 
       for (const el of document.querySelectorAll(
-        '.container, .astro-header__inner, .site-footer__services, .detail-layout, .prose, .card, .btn, .panchang-sky-card'
+        '.container, .astro-header__inner, .site-footer__services, .detail-layout, .prose, .card, .btn, .panchang-sky-card, .panchang-live, .panchang-element-mini, .horoscope-reading, .panchang-detail-list'
       )) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth + 2) {
           problems.push(el.className + ' overflows by ' + (el.scrollWidth - el.clientWidth));
@@ -83,7 +83,14 @@ async function checkInteractions(page, mobile) {
   await page.locator('html[lang="en-IN"]').waitFor();
 
   await page.getByRole('button', { name: 'Gemini', exact: true }).click();
-  await page.locator('#horoscope-reading').getByText(/Gemini/).waitFor();
+  await page.locator('#horoscope-reading h3').filter({ hasText: /Gemini/ }).waitFor();
+  const readings = new Set();
+  for (const button of await page.locator('.horoscope-sign').all()) {
+    await button.click();
+    readings.add(await page.locator('#horoscope-reading p').first().innerText());
+  }
+  assert.equal(readings.size, 12);
+  assert.equal(await page.locator('.panchang-preview-note strong').count(), 3);
   await page.locator('.faq-trigger').first().click();
   await page.locator('.faq-content.open[aria-hidden="false"]').waitFor();
   await page.locator('.faq-trigger').nth(1).click();
@@ -99,6 +106,17 @@ async function checkInteractions(page, mobile) {
   await page.getByText('Next day', { exact: false }).click();
   assert.equal(await page.inputValue('#panchang-date'), '2028-02-29');
   assert.equal(await page.inputValue('#panchang-city'), 'Gaya');
+
+  assert.equal(await page.locator('.panchang-live').count(), 0);
+  await page.fill('#panchang-date', '2026-05-22');
+  await page.selectOption('#panchang-city', 'New Delhi');
+  await page.locator('.panchang-search button').click();
+  await page.getByText('Adhika Jyeshtha').first().waitFor();
+  await page.getByRole('button', { name: 'Gaya', exact: true }).click();
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await page.locator('.panchang-live').waitFor();
+  await page.goto('/');
+  await page.locator('.panchang-preview-top p').filter({ hasText: 'Gaya' }).waitFor();
 
   await page.goto('/under-development');
   assert.equal(new URL(page.url()).pathname, '/contact');
@@ -125,6 +143,20 @@ try {
       await checkLayouts(page, routes, width);
     }
     await checkInteractions(page, mobile);
+    // Keep the browser in California to catch accidental device-local date usage.
+    await page.clock.install({ time: new Date('2026-12-24T18:29:00Z') });
+    await page.goto('/');
+    await page.locator('time[datetime="2026-12-24"]').first().waitFor();
+    const before = await page.locator('#horoscope-reading').innerText();
+    await page.clock.fastForward(61000);
+    await page.locator('time[datetime="2026-12-25"]').first().waitFor();
+    assert.notEqual(await page.locator('#horoscope-reading').innerText(), before);
+    await page.goto('/panchang');
+    await page.locator('.panchang-live').waitFor();
+    assert.equal(await page.inputValue('#panchang-date'), '2026-12-25');
+    await page.clock.fastForward(86400000);
+    await page.waitForFunction(() => document.querySelector('#panchang-date').value === '2026-12-26');
+    console.log('Passed automatic IST date changes');
     await page.close();
   }
   assert.deepEqual(errors, []);

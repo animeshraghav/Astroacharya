@@ -29,11 +29,10 @@
 .panchang-day-nav button, .panchang-cities button { border: 1px solid var(--border-medium); border-radius: 8px; padding: .6rem .9rem; background: var(--bg-surface); font: inherit; font-size: .85rem; cursor: pointer; }
 .panchang-day-nav button:hover, .panchang-cities button:hover, .panchang-cities button[aria-pressed='true'] { background: #ffedce; border-color: #b86720; }
 .panchang-calendar button:disabled { cursor: not-allowed; opacity: .5; }
-.panchang-date-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.panchang-date-heading { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .panchang-date-heading h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-block: .6rem; }
 .panchang-date-heading p { font-size: .9rem; }
 .panchang-status { padding: .4rem .75rem; background: #f4eadb; color: #705333; border-radius: 30px; white-space: nowrap; font-size: .75rem; }
-.panchang-notice { max-width: none; margin-block: 1.5rem; padding: 1rem 1.25rem; border-left: 3px solid #bb782d; background: #fff1db; font-size: .875rem; border-radius: 0 8px 8px 0; }
 .panchang-sky-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .panchang-sky-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; }
 .panchang-sky-card > span { font-size: 2rem; color: #a94c13; }
@@ -46,8 +45,16 @@
 .panchang-detail-list { padding: .25rem 1.5rem; }
 .panchang-detail-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .9rem; font-size: .875rem; }
 .panchang-detail-list > div + div { border-top: 1px solid var(--border-subtle); }
-.panchang-detail-list dd { text-align: right; }
-.panchang-unavailable { color: var(--text-muted); font-size: .8rem; }
+.panchang-detail-list dd { text-align: right; font-weight: 600; }
+.panchang-detail-list dd small { display: block; font-weight: 400; color: var(--text-muted); font-size: .78rem; }
+.panchang-detail-list dt, .panchang-detail-list dd { min-width: 0; overflow-wrap: anywhere; }
+.panchang-live { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; padding: 1.5rem; background: #fff2df; border-radius: 16px; margin-bottom: 1.5rem; }
+.panchang-live strong, .panchang-live small { display: block; }
+.panchang-live small { color: var(--text-secondary); }
+.panchang-live strong { font-size: 1rem; margin-block: .3rem; }
+.panchang-method { max-width: none; margin-top: 1rem; font-size: .8rem; }
+.panchang-element-mini small { font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.panchang-live > div { min-width: 0; overflow-wrap: anywhere; }
 .panchang-observances { display: flex; gap: 1.25rem; padding: 1.5rem; margin-top: 1.5rem; }
 .panchang-observances > span { font-size: 2rem; color: #a94c13; }
 .panchang-observances h3 { font-size: 1.2rem; margin-bottom: .5rem; }
@@ -68,20 +75,25 @@
 .panchang-consult .btn { flex-shrink: 0; }
 .panchang-faq { max-width: 850px; margin-inline: auto; }
 .panchang-faq > h2 { margin-bottom: 1.5rem; }
-.panchang-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 900px) {
   .panchang-preview-top, .panchang-consult { align-items: flex-start; flex-direction: column; }
   .panchang-search { grid-template-columns: 1fr 1fr; }
   .panchang-search .btn { grid-column: 1 / -1; }
-  .panchang-sky-grid, .panchang-learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panchang-live, .panchang-sky-grid, .panchang-learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panchang-emblem { width: 140px; height: 140px; }
   .panchang-emblem > span { font-size: 3rem; }
+}
+@media (max-width: 760px) {
+  .panchang-elements-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .panchang-element-mini:last-child { grid-column: 1 / -1; }
+  .panchang-detail-list { padding-inline: 1rem; }
+  .panchang-detail-list > div { gap: .5rem; font-size: .82rem; }
+  .panchang-live { gap: 1rem; padding: 1rem; }
+  .panchang-live strong { font-size: .9rem; }
 }
 @media (max-width: 600px) {
   .panchang-hero { padding-bottom: 2rem; }
   .panchang-emblem { display: none; }
-  .panchang-elements-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .panchang-element-mini:last-child { grid-column: 1 / -1; }
   .panchang-details-grid, .panchang-learning-grid, .panchang-search { grid-template-columns: minmax(0, 1fr); }
   .panchang-date-heading { align-items: flex-start; flex-direction: column; }
   .panchang-sky-card { flex-direction: column; padding: 1rem .5rem; gap: .5rem; text-align: center; }

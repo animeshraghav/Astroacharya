@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { horoscope } from '@/data/horoscope.mjs';
+import { dateText, timeText } from '@/lib/panchang.mjs';
+import { useLiveSky } from '@/components/panchang/usePanchang';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import './horoscope-section.css';
@@ -25,6 +28,8 @@ export default function HoroscopeSection() {
   const { language } = useLanguage();
   const [selectedSign, setSelectedSign] = useState('libra');
   const isHindi = language === 'hi';
+  const { sky, now, today } = useLiveSky();
+  const result = sky && horoscope(sky, selectedSign, now, isHindi);
   const selected = zodiacSigns.find((sign) => sign.id === selectedSign);
   const signName = isHindi ? selected.hi : selected.en;
 
@@ -37,9 +42,8 @@ export default function HoroscopeSection() {
             <span>{isHindi ? 'राशिफल' : 'Horoscope'}</span>
           </h2>
           <p className="horoscope-subtitle">
-            {isHindi
-              ? 'जीवन के निर्णयों के लिए विश्वसनीय वैदिक मार्गदर्शन'
-              : "Trusted Vedic Insights for Life's Decisions"}
+            {isHindi ? 'अपनी जन्म चंद्र राशि चुनें' : 'Choose your birth Moon sign'}
+            {sky && <time dateTime={today}> · {dateText(now, isHindi)} · IST</time>}
           </p>
         </div>
 
@@ -61,17 +65,29 @@ export default function HoroscopeSection() {
           ))}
         </div>
 
-        {/* An explicit empty state until a daily horoscope source is connected. */}
         <div id="horoscope-reading" className="horoscope-reading" role="status" aria-live="polite" aria-atomic="true">
           <h3 className="horoscope-reading-title">
-            {isHindi ? `${signName} — आज का राशिफल` : `${signName} — Today's Horoscope`}
+            {signName} · {result?.focus ?? (isHindi ? 'गणना जारी है…' : 'Calculating transits…')}
           </h3>
-          <p>
-            {isHindi
-              ? 'आज का राशिफल अभी उपलब्ध नहीं है। कृपया बाद में फिर देखें।'
-              : "Today's horoscope isn't available right now. Please check back later."}
-          </p>
+          {result && (
+            <>
+              <div className="horoscope-transit">
+                <span>{isHindi ? 'चंद्रमा' : 'Moon in'} {result.moon}</span>
+                <span>{isHindi ? 'भाव' : 'House'} {result.house}</span>
+                <span>{result.solar}</span>
+              </div>
+              <p>{result.reading} {result.prompt}</p>
+              <p className="horoscope-change">
+                {isHindi ? 'चंद्रमा की अगली राशि' : 'Moon enters'} {result.next} · {timeText(sky.moon.until, today)} IST
+              </p>
+            </>
+          )}
         </div>
+        <p className="horoscope-note">
+          {isHindi
+            ? 'वर्तमान सूर्य और चंद्र गोचर पर आधारित सामान्य ज्योतिषीय मार्गदर्शन। व्यक्तिगत भविष्यवाणी नहीं।'
+            : 'A general astrological interpretation of current sidereal Sun and Moon transits. Individual experiences vary.'}
+        </p>
       </div>
     </section>
   );
