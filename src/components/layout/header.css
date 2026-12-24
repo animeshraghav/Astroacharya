@@ -3,7 +3,7 @@
 .astro-drawer {
   --ah-text: #1a1208;
   --ah-dim: #5a4a2e;
-  --ah-faint: #9a8a6e;
+  --ah-faint: #75664d;
   --ah-border: rgba(26, 18, 8, 0.1);
   --ah-idle: rgba(255, 248, 239, 0.62);
   --ah-scrolled: rgba(255, 248, 239, 0.82);
@@ -47,7 +47,7 @@
 .astro-header__logo { display: flex; align-items: center; flex-shrink: 0; width: 32px; height: 32px; }
 .astro-header__logo img { width: 100%; height: 100%; object-fit: contain; }
 .astro-header__brand-name { display: block; width: max-content; max-width: none !important; overflow: visible; text-overflow: clip; flex: 0 0 auto; font-family: var(--font-astro-brand), serif; font-size: clamp(12px, 4.3vw, 17px); font-weight: 700; letter-spacing: 0; white-space: nowrap; }
-.astro-header__hamburger { border: 0; color: var(--ah-text); background: transparent; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
+.astro-header__hamburger { border: 0; color: var(--ah-text); background: transparent; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
 .astro-header__nav { display: none; align-items: center; gap: 2px; margin-left: 20px; }
 .astro-header__nav-item { position: relative; }
 .astro-header__nav-trigger, .astro-header__nav-link { display: inline-flex; align-items: center; gap: 2px; padding: 8px 12px; font-size: 13px !important; font-weight: 500 !important; color: var(--ah-text); background: transparent; border: 0; border-radius: 999px; line-height: 1.5; white-space: nowrap; transition: background-color 0.2s ease; }
@@ -63,13 +63,13 @@
 .astro-header__career { display: inline-flex; align-items: center; padding: 8px 20px; font-size: 13px; font-weight: 600; border-radius: 999px; color: var(--ah-yellow-ink) !important; background: var(--ah-yellow); box-shadow: var(--ah-yellow-shadow); max-width: 150px; transition: transform 0.2s ease; }
 .astro-header__career:hover { transform: scale(1.02); }
 .astro-header__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.astro-header__icon-btn { width: 36px; height: 36px; border: 1px solid var(--ah-border); border-radius: 50%; background: transparent; display: inline-flex; align-items: center; justify-content: center; color: var(--ah-text); padding: 0; transition: transform 0.2s ease, background-color 0.2s ease; }
+.astro-header__icon-btn { width: 40px; height: 40px; border: 1px solid var(--ah-border); border-radius: 50%; background: transparent; display: inline-flex; align-items: center; justify-content: center; color: var(--ah-text); padding: 0; transition: transform 0.2s ease, background-color 0.2s ease; }
 .astro-header__icon-btn:hover { transform: scale(1.05); background: var(--ah-hover); }
 .astro-header__profile { color: var(--ah-faint) !important; }
 .astro-header__language { font-weight: 600 !important; font-size: 13px !important; gap: 0; }
 .astro-header__language span:first-child { font-family: var(--font-body), 'Noto Sans Devanagari', sans-serif; }
 .astro-header__language span:last-child { font-size: 11px; }
-.astro-header__cta { display: none; align-items: center; gap: 8px; padding: 8px 20px; color: #FFFFFF !important; background: #FF4500; border-radius: 999px; border: 0; font-size: 13px; font-weight: 600; box-shadow: 0 4px 20px rgba(255, 69, 0, 0.3); transition: transform 0.2s ease; }
+.astro-header__cta { display: none; align-items: center; gap: 8px; padding: 8px 20px; color: #FFFFFF !important; background: var(--orange-surface); border-radius: 999px; border: 0; font-size: 13px; font-weight: 600; box-shadow: 0 4px 20px rgba(255, 69, 0, 0.3); transition: transform 0.2s ease; }
 .astro-header__cta:hover { transform: scale(1.02); }
 .astro-header__talk, .astro-header__separator { display: none; }
 .astro-header__separator { opacity: 0.4; }
@@ -99,7 +99,7 @@
 .astro-drawer__header .astro-header__brand-name { font-size: 17px; }
 .astro-drawer__close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--ah-border); background: var(--ah-card); color: var(--ah-text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .astro-drawer__intro { padding: 12px 16px 6px; }
-.astro-drawer__primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; color: #FFFFFF !important; background: #FF4500; font-size: 14.5px; font-weight: 600; }
+.astro-drawer__primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; color: #FFFFFF !important; background: var(--orange-surface); font-size: 14.5px; font-weight: 600; }
 .astro-drawer__intro > span { display: block; text-align: center; margin-top: 6px; color: var(--ah-faint); font-size: 12px; }
 .astro-drawer__nav { flex: 1; padding-block: 4px; }
 .astro-drawer__section { margin: 0 16px 12px; }

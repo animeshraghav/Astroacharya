@@ -18,7 +18,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--bg-feature) 0%, #ffe1bf 25%, #ff9a59 60%, #ff4500 100%);
+  background: linear-gradient(180deg, var(--bg-feature) 0%, #ffe1bf 25%, #ff9a59 60%, var(--orange-surface) 100%);
   transform-origin: center bottom;
 }
 .site-footer--dissolve .site-footer__transition::before {
@@ -37,7 +37,7 @@
   --border-subtle: rgba(255, 255, 255, 0.3);
   --feature-hover: rgba(255, 255, 255, 0.12);
   padding-bottom: 28px;
-  background: #ff4500;
+  background: var(--orange-surface);
   color: var(--feature-text);
 }
 .site-footer__lower :focus-visible { outline-color: #ffffff; }
@@ -81,7 +81,7 @@
 .site-footer__social-placeholder { opacity: 0.55; cursor: default; }
 .site-footer__socials a:hover { border-color: var(--gold); color: var(--accent-text); }
 .site-footer__bottom { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 20px 0; border-top: 1px solid var(--border-subtle); }
-.site-footer__services { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px 14px; width: 100%; min-width: 0; white-space: nowrap; }
+.site-footer__services { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; width: 100%; min-width: 0; white-space: nowrap; }
 .site-footer__services > span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-text); }
 .site-footer__fine-print { align-self: flex-end; text-align: right; }
 .site-footer__fine-print p { margin: 0; font-size: 11px; line-height: 1.8; color: var(--text-muted); }
@@ -91,7 +91,7 @@
   .site-footer__bar { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .site-footer__socials { justify-content: center; }
   .site-footer__bottom { gap: 14px; }
-  .site-footer__bottom .site-footer__services { justify-content: space-between; }
+  .site-footer__bottom .site-footer__services { justify-content: center; }
   .site-footer__fine-print { align-self: flex-end; text-align: right; }
 }
 

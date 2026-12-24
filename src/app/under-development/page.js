@@ -27,7 +27,6 @@ export default function UnderDevelopmentPage() {
   const whatsappNumber = siteConfig.whatsapp;
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear().toString());
     // Check local storage for initial target date to ensure persistent 7-day timer across reloads
     const STORAGE_KEY = 'astroacharya_launch_target';
     let targetTime;
@@ -47,6 +46,7 @@ export default function UnderDevelopmentPage() {
 
     const updateTimer = () => {
       const now = Date.now();
+      setCurrentYear(String(new Date(now).getFullYear()));
       const difference = targetTime - now;
 
       if (difference <= 0) {
@@ -68,9 +68,9 @@ export default function UnderDevelopmentPage() {
       }
     };
 
-    updateTimer();
+    const initial = setTimeout(updateTimer, 0);
     const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
+    return () => { clearTimeout(initial); clearInterval(interval); };
   }, []);
 
   const handleCopyPhone = () => {

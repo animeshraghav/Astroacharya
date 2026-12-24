@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import ContactSection from '@/components/home/ContactSection';
 import { siteConfig } from '@/config/site';
 import Link from 'next/link';
@@ -69,46 +70,19 @@ export default function AboutPage() {
         <div className="container">
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '4rem',
             alignItems: 'start',
           }}>
-            {/* Portrait placeholder */}
             <div>
-              <div style={{
-                width: '100%',
-                maxWidth: '360px',
-                aspectRatio: '3 / 4',
-                borderRadius: 'var(--radius-xl)',
-                background: 'linear-gradient(145deg, rgba(200, 169, 107, 0.08), rgba(255, 153, 51, 0.04))',
-                border: '1px solid var(--border-subtle)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.75rem',
-                marginBottom: '1.5rem',
-              }}>
-                <svg viewBox="0 0 200 200" width="120" height="120" opacity="0.25" aria-hidden="true">
-                  <circle cx="100" cy="100" r="90" stroke="#C8A96B" strokeWidth="1" fill="none" strokeDasharray="4 4" />
-                  <circle cx="100" cy="100" r="60" stroke="#FF9933" strokeWidth="0.75" fill="none" />
-                  <circle cx="100" cy="100" r="18" fill="rgba(255, 153, 51, 0.35)" />
-                  {[0, 60, 120, 180, 240, 300].map((a) => {
-                    const r = a * Math.PI / 180;
-                    return <line key={a} x1={100 + 22 * Math.cos(r)} y1={100 + 22 * Math.sin(r)} x2={100 + 55 * Math.cos(r)} y2={100 + 55 * Math.sin(r)} stroke="#C8A96B" strokeWidth="0.75" opacity="0.6" />;
-                  })}
-                </svg>
-                <p style={{
-                  fontSize: '0.75rem',
-                  color: 'var(--border-medium)',
-                  textAlign: 'center',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  padding: '0 2rem',
-                }}>
-                  Portrait to be added
-                </p>
-              </div>
+              <Image
+                src="/images/guruji_potrait.webp"
+                alt={siteConfig.practitionerName}
+                width={360}
+                height={480}
+                sizes="(max-width: 408px) calc(100vw - 48px), 360px"
+                style={{ width: '100%', maxWidth: '360px', aspectRatio: '3 / 4', objectFit: 'cover', borderRadius: 'var(--radius-xl)', margin: '0 auto 1.5rem' }}
+              />
 
               {/* Practice areas quick list */}
               <div style={{
@@ -157,7 +131,7 @@ export default function AboutPage() {
                 <p style={{ fontSize: '1.0625rem', color: 'var(--text-secondary)', lineHeight: 1.8, maxWidth: 'none' }}>
                   Dr. Vikas Kaushik is a practitioner of Vedic Astrology (Jyotish Shastra),
                   Vastu Shastra, and Medical Astrology. His work is grounded in the classical texts
-                  and living traditions of India's spiritual and intellectual heritage.
+                  and living traditions of India&apos;s spiritual and intellectual heritage.
                 </p>
                 <p style={{ fontSize: '1.0625rem', color: 'var(--text-secondary)', lineHeight: 1.8, maxWidth: 'none' }}>
                   He approaches consultations with a commitment to honest, measured guidance —

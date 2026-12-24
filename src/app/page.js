@@ -9,7 +9,7 @@ import FAQSection from '@/components/home/FAQSection';
 import { siteConfig } from '@/config/site';
 
 export const metadata = {
-  title: `${siteConfig.businessName} — ${siteConfig.practitionerName} | Vedic Astrology & Spiritual Consultation`,
+  title: { absolute: `${siteConfig.businessName} — ${siteConfig.practitionerName} | Vedic Astrology & Spiritual Consultation` },
   description: siteConfig.description,
 };
 

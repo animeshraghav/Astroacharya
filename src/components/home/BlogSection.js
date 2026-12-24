@@ -6,6 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 
 function formatDate(dateStr, lang) {
   return new Date(dateStr).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+    timeZone: 'UTC',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -63,7 +64,7 @@ export default function BlogSection({ limit, showCTA = true }) {
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
             gap: '1.5rem',
           }}>
             {displayArticles.map((article) => {

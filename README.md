@@ -16,9 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Browser checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `npm run build` and then `npm start`. With the server running, use
+`npm run test:ui` in a second terminal. The checks use an installed Chrome
+browser and the local server at `http://127.0.0.1:3000`. Set `BROWSER_CHANNEL=msedge`
+to use Edge or `TEST_URL` to change the local address.
+
+The suite checks every sitemap page at five viewport widths and exercises
+mobile and desktop navigation, language persistence, FAQs, the Shorts carousel,
+zodiac selection, calendar controls, the legacy redirect, and the 404 page.
+Third-party requests are blocked during the test.
 
 ## Learn More
 

@@ -29,7 +29,7 @@ export default function AboutIntroSection() {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
           gap: '4rem',
           alignItems: 'center',
         }}>
@@ -57,39 +57,17 @@ export default function AboutIntroSection() {
                 sizes="(max-width: 640px) 280px, 320px"
                 style={{ objectFit: 'cover' }}
               />
-              {/* Decorative mandala */}
-              <svg viewBox="0 0 200 200" width="140" height="140" opacity="0.3" aria-hidden="true">
-                <circle cx="100" cy="100" r="90" stroke="#C8A96B" strokeWidth="1" fill="none" strokeDasharray="4 4" />
-                <circle cx="100" cy="100" r="65" stroke="#C8A96B" strokeWidth="0.75" fill="none" />
-                <circle cx="100" cy="100" r="40" stroke="#FF9933" strokeWidth="1" fill="none" />
-                <circle cx="100" cy="100" r="15" fill="rgba(255, 153, 51, 0.4)" />
-                {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
-                  const rad = angle * Math.PI / 180;
-                  const x1 = 100 + 20 * Math.cos(rad);
-                  const y1 = 100 + 20 * Math.sin(rad);
-                  const x2 = 100 + 58 * Math.cos(rad);
-                  const y2 = 100 + 58 * Math.sin(rad);
-                  return <line key={angle} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#C8A96B" strokeWidth="0.75" opacity="0.5" />;
-                })}
-              </svg>
-              <div style={{ textAlign: 'center', zIndex: 2 }}>
-                <p style={{
-                  fontSize: '0.875rem',
-                  color: 'var(--gold-text)',
-                  fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  margin: 0,
-                }}>
-                  {t('practitionerName', siteConfig.practitionerName)}
-                </p>
-                <p style={{
-                  fontSize: '0.75rem',
-                  color: 'var(--feature-muted)',
-                  margin: '0.25rem 0 0',
-                }}>
-                  {t('experienceYears', '25+ Years Experience')}
-                </p>
+              <div style={{
+                position: 'absolute',
+                inset: 'auto 0 0',
+                padding: '3rem 1rem 1.5rem',
+                background: 'linear-gradient(transparent, rgba(26, 18, 8, 0.9) 60%)',
+                color: 'white',
+                textAlign: 'center',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+              }}>
+                {t('experienceYears', '25+ Years Experience')}
               </div>
               {/* Gold frame corners */}
               <div style={{ position: 'absolute', top: '12px', left: '12px', width: '24px', height: '24px', borderTop: '2px solid rgba(200, 169, 107, 0.4)', borderLeft: '2px solid rgba(200, 169, 107, 0.4)' }} />

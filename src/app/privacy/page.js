@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <>
       {/* Hero */}
       <section
-        style={{ background: 'var(--bg-feature)', paddingBlock: '4rem', position: 'relative', overflow: 'hidden' }}
+        style={{ background: 'var(--bg-feature)', paddingBlock: '6.5rem 3rem', position: 'relative', overflow: 'hidden' }}
         aria-labelledby="privacy-heading"
       >
         <div aria-hidden="true" style={{

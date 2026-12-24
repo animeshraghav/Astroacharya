@@ -33,7 +33,7 @@ export default async function ServiceDetailPage({ params }) {
       <section
         style={{
           background: 'var(--bg-feature)',
-          paddingBlock: '4rem',
+          paddingBlock: '6.5rem 3rem',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -93,7 +93,7 @@ export default async function ServiceDetailPage({ params }) {
               >
                 {service.name}
               </h1>
-              <p style={{ fontSize: '1.0625rem', color: 'rgba(255, 153, 51, 0.85)', fontWeight: 500, margin: 0 }}>
+              <p style={{ fontSize: '1.0625rem', color: 'var(--saffron-dark)', fontWeight: 500, margin: 0 }}>
                 {service.tagline}
               </p>
             </div>
@@ -104,12 +104,7 @@ export default async function ServiceDetailPage({ params }) {
       {/* Body */}
       <section className="section">
         <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 340px)',
-            gap: '4rem',
-            alignItems: 'start',
-          }}>
+          <div className="detail-layout detail-layout--services">
             {/* Main content */}
             <div>
               {/* Overview */}
@@ -254,7 +249,7 @@ export default async function ServiceDetailPage({ params }) {
             </div>
 
             {/* Sidebar */}
-            <aside style={{ position: 'sticky', top: '6rem' }}>
+            <aside>
               <div style={{
                 background: 'var(--bg-feature)',
                 borderRadius: 'var(--radius-xl)',
@@ -291,7 +286,7 @@ export default async function ServiceDetailPage({ params }) {
                   marginBottom: '1.5rem',
                   maxWidth: 'none',
                 }}>
-                  Contact Dr. Vikas Kaushik directly via phone or WhatsApp to discuss
+                  Contact Dr. Vikas Kaushik directly to discuss
                   your needs and arrange a consultation.
                 </p>
 
@@ -358,18 +353,6 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </div>
       </section>
-
-      {/* Responsive sidebar on mobile — contact at bottom */}
-      <style>{`
-        @media (max-width: 900px) {
-          aside {
-            order: -1;
-          }
-        }
-        .sidebar-contact a, .sidebar-contact button {
-          width: 100%;
-        }
-      `}</style>
 
       <ContactSection message={waMessage} />
     </>

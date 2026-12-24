@@ -15,13 +15,14 @@ const brandFont = Cinzel_Decorative({ weight: '700', subsets: ['latin'], display
 const pageLinks = ['/panchang', '/about', '/blog', '/contact'].map((href) => siteConfig.nav.find((item) => item.href === href)).filter(Boolean);
 const pageIcons = { '/panchang': 'calendar', '/about': 'user', '/blog': 'grid', '/contact': 'chat' };
 
-function buildNavigation(chatHref, callHref) {
+function buildNavigation(chatHref, callHref, hindi, t) {
   return [
-    { id: 'consultations', label: 'Consultations', icon: 'chat', section: 'Consult', items: [
-      { label: 'Chat with Astrologer', href: chatHref },
-      { label: 'Call with Astrologer', href: callHref },
+    { id: 'consultations', label: hindi ? 'परामर्श' : 'Consultations', icon: 'chat', section: 'Consult', items: [
+      { label: t('nav.services', 'Services'), href: '/services' },
+      ...(chatHref ? [{ label: t('nav.enquireWhatsApp'), href: chatHref }] : []),
+      ...(callHref ? [{ label: t('nav.callNow'), href: callHref }] : []),
     ] },
-    { id: 'horoscope', label: 'Horoscope', icon: 'sun', section: 'Consult', href: '/#todays-horoscope' },
+    { id: 'horoscope', label: hindi ? 'राशिफल' : 'Horoscope', icon: 'sun', section: 'Consult', href: '/#todays-horoscope' },
   ];
 }
 
@@ -52,6 +53,11 @@ function NavLink({ href, children, ...props }) {
 }
 
 export default function Header() {
+  const pathname = usePathname();
+  return <Navigation key={pathname} pathname={pathname} />;
+}
+
+function Navigation({ pathname }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
@@ -59,14 +65,19 @@ export default function Header() {
   const headerRef = useRef(null);
   const drawerRef = useRef(null);
   const menuButtonRef = useRef(null);
-  const pathname = usePathname();
-  const { language, toggleLanguage } = useLanguage();
+  const { language, toggleLanguage, t } = useLanguage();
+  const hindi = language === 'hi';
+  const bookLabel = hindi ? 'परामर्श बुक करें' : 'Book Consultation';
+  const links = pageLinks.map(item => ({
+    ...item,
+    label: hindi ? t('nav.' + item.href.slice(1), item.href === '/panchang' ? 'पंचांग' : item.label) : item.label,
+  }));
 
   const telUrl = getTelUrl();
   const waUrl = getWhatsAppUrl();
   const displayPhone = getDisplayPhone();
   const primaryCtaUrl = waUrl || telUrl || '/contact';
-  const navItems = buildNavigation(waUrl || '/contact', telUrl || '/contact');
+  const navItems = buildNavigation(waUrl, telUrl, hindi, t);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -74,12 +85,6 @@ export default function Header() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-    setOpenMenu(null);
-    setMobileGroup(null);
-  }, [pathname]);
 
   useEffect(() => {
     if (!openMenu) return;
@@ -101,6 +106,7 @@ export default function Header() {
 
   useEffect(() => {
     const drawer = drawerRef.current;
+    const menuButton = menuButtonRef.current;
     if (!isOpen) {
       if (drawer?.open) drawer.close();
       return;
@@ -111,7 +117,7 @@ export default function Header() {
     return () => {
       document.body.style.overflow = previousOverflow;
       if (drawer?.open) drawer.close();
-      menuButtonRef.current?.focus();
+      menuButton?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -125,7 +131,10 @@ export default function Header() {
     return () => desktop.removeEventListener('change', onResize);
   }, []);
 
-  const closeDrawer = () => setIsOpen(false);
+  const closeDrawer = () => {
+    setIsOpen(false);
+    setMobileGroup(null);
+  };
 
   return (
     <>
@@ -171,7 +180,7 @@ export default function Header() {
               </div>
               )
             ))}
-            {pageLinks.map((item) => (
+            {links.map((item) => (
               <Link key={item.href} href={item.href} className="astro-header__nav-link" aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>
             ))}
           </nav>
@@ -180,11 +189,11 @@ export default function Header() {
             <button type="button" className="astro-header__icon-btn astro-header__language" onClick={toggleLanguage} aria-label={language === 'en' ? 'Switch to Hindi' : 'Switch to English'} title={language === 'en' ? 'Switch to Hindi' : 'Switch to English'}>
               <span lang="hi">अ</span><span>A</span>
             </button>
-            <button ref={menuButtonRef} type="button" className="astro-header__hamburger" aria-label="Open navigation menu" aria-expanded={isOpen} aria-controls="astro-mobile-nav" onClick={() => setIsOpen(true)}>
+            <button ref={menuButtonRef} type="button" className="astro-header__hamburger" aria-label={hindi ? 'मेन्यू खोलें' : 'Open navigation menu'} aria-expanded={isOpen} aria-controls="astro-mobile-nav" onClick={() => setIsOpen(true)}>
               <Icon name="menu" size={22} />
             </button>
-            <NavLink href={primaryCtaUrl} className="astro-header__cta" aria-label={waUrl ? 'Book Consultation on WhatsApp' : telUrl ? `Book Consultation by calling ${displayPhone || 'the astrologer'}` : 'Book Consultation'}>
-              <span>Book Consultation</span><Icon name="arrow" size={14} />
+            <NavLink href={primaryCtaUrl} className="astro-header__cta" aria-label={hindi ? bookLabel : waUrl ? 'Book Consultation on WhatsApp' : telUrl ? `Book Consultation by calling ${displayPhone || 'the astrologer'}` : 'Book Consultation'}>
+              <span>{bookLabel}</span><Icon name="arrow" size={14} />
             </NavLink>
           </div>
         </div>
@@ -198,17 +207,17 @@ export default function Header() {
           <Link href="/" className="astro-header__brand" onClick={closeDrawer} aria-label={`${siteConfig.businessName} — Home`}>
             <span className="astro-header__logo"><LogoMark size={32} /></span><span className="astro-header__brand-name">{siteConfig.businessName}</span>
           </Link>
-          <button type="button" className="astro-drawer__close" aria-label="Close menu" onClick={closeDrawer}><Icon name="close" /></button>
+          <button type="button" className="astro-drawer__close" aria-label={hindi ? 'मेन्यू बंद करें' : 'Close menu'} onClick={closeDrawer}><Icon name="close" /></button>
         </div>
         <div className="astro-drawer__intro">
           <NavLink href={primaryCtaUrl} className="astro-drawer__primary" onClick={closeDrawer}>
-            <Icon name="chat" size={17} />Book Consultation
+            <Icon name="chat" size={17} />{bookLabel}
           </NavLink>
         </div>
         <nav className="astro-drawer__nav" aria-label="Mobile navigation">
           {['Consult'].map((section) => (
             <div className="astro-drawer__section" key={section}>
-              <p className="astro-drawer__section-title">{section}</p>
+              <p className="astro-drawer__section-title">{hindi ? 'परामर्श' : section}</p>
               <div className="astro-drawer__card">
                 {navItems.filter((item) => item.section === section).map((item) => (
                   item.href ? (
@@ -230,9 +239,9 @@ export default function Header() {
             </div>
           ))}
           <div className="astro-drawer__section">
-            <p className="astro-drawer__section-title">More</p>
+            <p className="astro-drawer__section-title">{hindi ? 'अन्य' : 'More'}</p>
             <div className="astro-drawer__card">
-              {pageLinks.map((item) => (
+              {links.map((item) => (
                 <Link key={item.href} href={item.href} className="astro-drawer__row" onClick={closeDrawer}><span className="astro-drawer__row-icon"><Icon name={pageIcons[item.href]} size={16} /></span><span>{item.label}</span><Icon name="arrow" size={13} /></Link>
               ))}
             </div>

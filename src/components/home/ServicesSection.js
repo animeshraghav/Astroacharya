@@ -64,7 +64,6 @@ function ServiceMascot({ serviceId }) {
         width={220}
         height={220}
         className="service-mascot__image"
-        priority={false}
       />
     </div>
   );
@@ -126,7 +125,7 @@ export default function ServicesSection({
       aria-labelledby="services-heading"
       style={{
         background: saffronBackground
-          ? '#FF4500'
+          ? 'var(--orange-surface)'
           : 'var(--bg-page)',
       }}
     >
@@ -136,7 +135,7 @@ export default function ServicesSection({
         <div
           style={{
             textAlign: 'center',
-            marginBottom: '3.5rem',
+            marginBottom: '5rem',
 
             ...(saffronBackground
               ? {
@@ -191,8 +190,8 @@ export default function ServicesSection({
               : {
                   display: 'grid',
                   gridTemplateColumns:
-                    'repeat(auto-fit, minmax(280px, 1fr))',
-                  gap: '1.5rem',
+                    'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+                  gap: '5rem 1.5rem',
                 }
           }
         >

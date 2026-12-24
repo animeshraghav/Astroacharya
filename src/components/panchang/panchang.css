@@ -58,7 +58,7 @@
 .panchang-learn { margin-top: 4rem; }
 .panchang-learn > h2, .panchang-consult h2, .panchang-faq > h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-block: .7rem 1rem; }
 .panchang-learning-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
-.panchang-learning-card { padding: 1.5rem; scroll-margin-top: 100px; }
+.panchang-learning-card { padding: 1.5rem; scroll-margin-top: 1rem; }
 .panchang-card-number { display: flex; justify-content: space-between; color: #a94c13; font-size: .8rem; margin-bottom: 1rem; }
 .panchang-card-number span { font-size: 1.5rem; }
 .panchang-learning-card h3 { font-size: 1.2rem; margin-bottom: .75rem; }
@@ -84,7 +84,7 @@
   .panchang-element-mini:last-child { grid-column: 1 / -1; }
   .panchang-details-grid, .panchang-learning-grid, .panchang-search { grid-template-columns: minmax(0, 1fr); }
   .panchang-date-heading { align-items: flex-start; flex-direction: column; }
-  .panchang-sky-card { padding: 1rem .75rem; gap: .6rem; }
+  .panchang-sky-card { flex-direction: column; padding: 1rem .5rem; gap: .5rem; text-align: center; }
   .panchang-sky-card > span { font-size: 1.5rem; }
   .panchang-day-nav button { padding: .6rem .65rem; font-size: .75rem; }
   .panchang-consult { padding: 1.5rem; }

@@ -139,7 +139,7 @@ export default function Footer() {
               <span className="site-footer__contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.6-4.6A9 9 0 1 1 21 11.5Z" /><path d="M8 8c0 4 2 6 6 7l2-2-3-1-1 1-2-2 1-1-1-3Z" /></svg>
               </span>
-              <span><span className="site-footer__contact-label">WhatsApp</span><strong>Quick Replies</strong></span>
+              <span><span className="site-footer__contact-label">WhatsApp</span><strong>{language === 'hi' ? 'संदेश भेजें' : 'Quick Replies'}</strong></span>
               <span className="site-footer__arrow" aria-hidden="true">↗</span>
             </a>
           )}

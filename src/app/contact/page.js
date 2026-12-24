@@ -1,19 +1,18 @@
 import FAQAccordion from '@/components/ui/FAQAccordion';
 import ContactActions from '@/components/ui/ContactActions';
 import { getTelUrl, getWhatsAppUrl, getDisplayPhone } from '@/lib/contact';
-import { siteConfig } from '@/config/site';
 import Link from 'next/link';
 
 export const metadata = {
   title: 'Contact',
   description:
-    'Contact Dr. Vikas Kaushik via phone or WhatsApp to enquire about astrology, Vastu, Medical Astrology, Kundli Reading, or Pind Dan consultations.',
+    'Contact Dr. Vikas Kaushik to enquire about astrology, Vastu, Medical Astrology, Kundli Reading, or Pind Dan consultations.',
 };
 
 const enquiryFaqs = [
   {
     q: 'How do I arrange a consultation?',
-    a: 'Contact Dr. Vikas Kaushik directly via phone or WhatsApp. Please describe your area of interest — for example, Vedic Astrology, Kundli Reading, Vastu Dosha, Medical Astrology, or Pind Dan — and he will advise on next steps.',
+    a: 'Contact Dr. Vikas Kaushik directly. Please describe your area of interest — for example, Vedic Astrology, Kundli Reading, Vastu Dosha, Medical Astrology, or Pind Dan — and he will advise on next steps.',
   },
   {
     q: 'What information should I have ready when I contact you?',
@@ -80,7 +79,7 @@ export default function ContactPage() {
             lineHeight: 1.75,
             margin: 0,
           }}>
-            Consultations are arranged directly via phone or WhatsApp.
+            Use the contact options below to arrange a consultation.
             There is no online booking system on this site.
           </p>
         </div>
@@ -91,7 +90,7 @@ export default function ContactPage() {
         <div className="container">
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '4rem',
             alignItems: 'start',
           }}>
@@ -127,88 +126,74 @@ export default function ContactPage() {
                 </div>
               )}
 
-              {/* Phone card */}
-              <div style={{
-                display: 'flex',
-                gap: '1.25rem',
-                alignItems: 'flex-start',
-                padding: '1.5rem',
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-lg)',
-                marginBottom: '1rem',
-              }}>
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'rgba(255, 153, 51, 0.08)',
-                  border: '1px solid rgba(255, 153, 51, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
+              {telUrl && displayPhone && (
+                <div className="contact-method" style={{
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-lg)',
+                  marginBottom: '1rem',
                 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.03 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                  </svg>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontFamily: 'var(--font-heading), serif', fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.375rem' }}>
-                    Phone Call
-                  </h3>
-                  <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '0.875rem', maxWidth: 'none' }}>
-                    Call directly to speak with Dr. Vikas Kaushik or to enquire about consultation availability.
-                  </p>
-                  {telUrl && displayPhone ? (
+                  <div style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(255, 153, 51, 0.08)',
+                    border: '1px solid rgba(255, 153, 51, 0.2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--saffron)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.03 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                    </svg>
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <h3 style={{ fontFamily: 'var(--font-heading), serif', fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.375rem' }}>
+                      Phone Call
+                    </h3>
+                    <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '0.875rem', maxWidth: 'none' }}>
+                      Call directly to speak with Dr. Vikas Kaushik or to enquire about consultation availability.
+                    </p>
                     <a href={telUrl} className="btn btn--primary btn--sm" aria-label={`Call ${displayPhone}`}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.03 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
                       </svg>
                       {displayPhone}
                     </a>
-                  ) : (
-                    <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                      Phone number to be added
-                    </span>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              {/* WhatsApp card */}
-              <div style={{
-                display: 'flex',
-                gap: '1.25rem',
-                alignItems: 'flex-start',
-                padding: '1.5rem',
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-lg)',
-                marginBottom: '2rem',
-              }}>
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'rgba(37, 211, 102, 0.08)',
-                  border: '1px solid rgba(37, 211, 102, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
+              {waUrl && (
+                <div className="contact-method" style={{
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-lg)',
+                  marginBottom: '2rem',
                 }}>
-                  <svg width="20" height="20" fill="#25D366" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.16 5.355 5.48.025 12.025.025c3.18.001 6.163 1.24 8.413 3.492 2.25 2.251 3.487 5.247 3.487 8.44 0 6.554-5.329 11.887-11.888 11.887-1.99-.001-3.951-.5-5.688-1.448L.057 24z"/>
-                  </svg>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontFamily: 'var(--font-heading), serif', fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.375rem' }}>
-                    WhatsApp Enquiry
-                  </h3>
-                  <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '0.875rem', maxWidth: 'none' }}>
-                    Send a WhatsApp message with your question, birth details, or to arrange a consultation time.
-                  </p>
-                  {waUrl ? (
+                  <div style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(37, 211, 102, 0.08)',
+                    border: '1px solid rgba(37, 211, 102, 0.2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}>
+                    <svg width="20" height="20" fill="#25D366" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.16 5.355 5.48.025 12.025.025c3.18.001 6.163 1.24 8.413 3.492 2.25 2.251 3.487 5.247 3.487 8.44 0 6.554-5.329 11.887-11.888 11.887-1.99-.001-3.951-.5-5.688-1.448L.057 24z"/>
+                    </svg>
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <h3 style={{ fontFamily: 'var(--font-heading), serif', fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.375rem' }}>
+                      WhatsApp Enquiry
+                    </h3>
+                    <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '0.875rem', maxWidth: 'none' }}>
+                      Send a WhatsApp message with your question, birth details, or to arrange a consultation time.
+                    </p>
                     <a
                       href={waUrl}
                       target="_blank"
@@ -221,13 +206,9 @@ export default function ContactPage() {
                       </svg>
                       Message on WhatsApp
                     </a>
-                  ) : (
-                    <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                      WhatsApp number to be added
-                    </span>
-                  )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Instructions */}
               <div style={{

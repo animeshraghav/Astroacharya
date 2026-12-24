@@ -20,6 +20,7 @@ export async function generateMetadata({ params }) {
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString('en-IN', {
+    timeZone: 'UTC',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -121,7 +122,7 @@ export default async function ArticlePage({ params }) {
       <section
         style={{
           background: 'var(--bg-feature)',
-          paddingBlock: '4rem',
+          paddingBlock: '6.5rem 3rem',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -198,12 +199,7 @@ export default async function ArticlePage({ params }) {
       {/* Article body */}
       <section className="section" style={{ background: 'var(--bg-surface)' }}>
         <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 280px)',
-            gap: '4rem',
-            alignItems: 'start',
-          }}>
+          <div className="detail-layout detail-layout--blog">
             {/* Content */}
             <article aria-labelledby="article-heading">
               {/* Editorial disclaimer */}
@@ -228,7 +224,7 @@ export default async function ArticlePage({ params }) {
             </article>
 
             {/* Sidebar */}
-            <aside style={{ position: 'sticky', top: '6rem' }}>
+            <aside>
               <div style={{
                 background: 'var(--bg-page)',
                 border: '1px solid var(--border-subtle)',

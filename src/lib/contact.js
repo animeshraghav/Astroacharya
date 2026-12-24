@@ -28,7 +28,7 @@ export function getWhatsAppUrl(
 /**
  * Returns the display-friendly phone number string.
  */
-export function getDisplayPhone(display = siteConfig.displayPhone) {
+export function getDisplayPhone(display = siteConfig.displayPhone || siteConfig.phone) {
   return display ?? null;
 }
 

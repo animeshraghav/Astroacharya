@@ -1,5 +1,6 @@
 'use client';
 
+import { getTelUrl, getWhatsAppUrl } from '@/lib/contact';
 import ContactActions from '@/components/ui/ContactActions';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
@@ -9,11 +10,13 @@ export default function ContactSection({ message }) {
 
   const infoCards = language === 'hi' ? [
     {
+      enabled: !!getTelUrl(),
       icon: '📞',
       title: 'सीधा फोन परामर्श',
       description: 'डॉ. विकास कौशिक से सीधे फोन पर बात करें। परामर्श समय और शुल्क हेतु सीधे संपर्क करें।',
     },
     {
+      enabled: !!getWhatsAppUrl(),
       icon: '💬',
       title: 'व्हाट्सएप पूछताछ',
       description: 'अपना प्रश्न या जन्म विवरण संदेश के माध्यम से भेजें। समय निर्धारण हेतु सबसे सुगम माध्यम।',
@@ -25,11 +28,13 @@ export default function ContactSection({ message }) {
     },
   ] : [
     {
+      enabled: !!getTelUrl(),
       icon: '📞',
       title: 'Phone Call',
       description: 'Speak directly with Dr. Vikas Kaushik. Phone consultations are available; contact for timing.',
     },
     {
+      enabled: !!getWhatsAppUrl(),
       icon: '💬',
       title: 'WhatsApp Enquiry',
       description: 'Send a message with your query or birth details. Ideal for initial enquiries and scheduling.',
@@ -74,7 +79,7 @@ export default function ContactSection({ message }) {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '4rem',
           alignItems: 'center',
         }}>
@@ -97,7 +102,7 @@ export default function ContactSection({ message }) {
               marginBottom: '2rem',
               maxWidth: '48ch',
             }}>
-              {t('contactSection.subtitle', 'Consultations are scheduled in advance via direct telephone or WhatsApp messaging.')}
+              {t('contactSection.subtitle', 'Contact us in advance to arrange a consultation.')}
             </p>
 
             <ContactActions
@@ -125,7 +130,7 @@ export default function ContactSection({ message }) {
 
           {/* Right — info cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {infoCards.map((item) => (
+            {infoCards.filter(item => item.enabled !== false).map((item) => (
               <div
                 key={item.title}
                 style={{

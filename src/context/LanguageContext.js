@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useSyncExternalStore } from 'react';
 import translations from '@/data/translations';
 
 const LanguageContext = createContext({
@@ -11,30 +11,44 @@ const LanguageContext = createContext({
   currentDict: translations.en,
 });
 
+const storageKey = 'astroacharya_lang';
+
+function readLanguage() {
+  try {
+    return localStorage.getItem(storageKey) === 'hi' ? 'hi' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+function subscribe(notify) {
+  window.addEventListener('storage', notify);
+  window.addEventListener('languagechange:astroacharya', notify);
+  return () => {
+    window.removeEventListener('storage', notify);
+    window.removeEventListener('languagechange:astroacharya', notify);
+  };
+}
+
 export function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState('en');
-  const [mounted, setMounted] = useState(false);
+  const saved = useSyncExternalStore(subscribe, readLanguage, () => 'en');
+  const [temporary, setTemporary] = useState(null);
+  const language = temporary ?? saved;
 
   useEffect(() => {
-    setMounted(true);
-    try {
-      const saved = localStorage.getItem('astroacharya_lang');
-      if (saved === 'hi' || saved === 'en') {
-        setLanguageState(saved);
-        document.documentElement.lang = saved === 'hi' ? 'hi-IN' : 'en-IN';
-      }
-    } catch (e) {
-      // localStorage may fail in private mode
-    }
-  }, []);
+    document.documentElement.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
+  }, [language]);
 
   const setLanguage = (newLang) => {
     if (newLang !== 'en' && newLang !== 'hi') return;
-    setLanguageState(newLang);
     try {
-      localStorage.setItem('astroacharya_lang', newLang);
-      document.documentElement.lang = newLang === 'hi' ? 'hi-IN' : 'en-IN';
-    } catch (e) {}
+      localStorage.setItem(storageKey, newLang);
+      setTemporary(null);
+      window.dispatchEvent(new Event('languagechange:astroacharya'));
+    } catch {
+      // Keep the language selection for this visit when storage is blocked.
+      setTemporary(newLang);
+    }
   };
 
   const toggleLanguage = () => {
@@ -71,7 +85,6 @@ export function LanguageProvider({ children }) {
         toggleLanguage,
         t,
         currentDict: translations[language] || translations.en,
-        mounted,
       }}
     >
       {children}

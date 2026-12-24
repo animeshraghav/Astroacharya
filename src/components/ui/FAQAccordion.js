@@ -48,14 +48,17 @@ export default function FAQAccordion({ items = [], dark = false }) {
           <div
             id={`faq-content-${i}`}
             role="region"
+            aria-hidden={openIndex !== i}
             aria-labelledby={`faq-trigger-${i}`}
             className={`faq-content${openIndex === i ? ' open' : ''}`}
           >
-            <div
-              className="faq-content-inner"
-              style={{ color: dark ? 'var(--feature-muted)' : 'var(--text-secondary)' }}
-            >
-              {item.a}
+            <div>
+              <div
+                className="faq-content-inner"
+                style={{ color: dark ? 'var(--feature-muted)' : 'var(--text-secondary)' }}
+              >
+                {item.a}
+              </div>
             </div>
           </div>
         </div>

@@ -119,7 +119,7 @@ export default function BackgroundMusic() {
   }[status];
 
   return (
-    <aside className="vinyl-player" aria-label="Background music">
+    <aside hidden={status === 'error'} className="vinyl-player" aria-label="Background music">
       <div ref={hostRef} className="vinyl-audioSource" aria-hidden="true" />
       <button
         type="button"

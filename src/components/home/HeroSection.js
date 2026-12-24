@@ -8,9 +8,9 @@ const MANDALA_SPOKES = Array.from({ length: 12 }, (_, index) => index * 30);
 const MANDALA_PETALS = Array.from({ length: 9 }, (_, index) => index * 40);
 
 const NAVAGRAHA = [
-  ['Surya', 'surya-1.svg'], ['Chandra', 'chandra.svg'], ['Mangal', 'mangala.svg'],
-  ['Budha', 'budha.svg'], ['Guru', 'guru.svg'], ['Shukra', 'shukra.svg'],
-  ['Shani', 'shani.svg'], ['Rahu', 'rahu.svg'], ['Ketu', 'ketu.svg'],
+  ['Surya', 'surya-1.webp'], ['Chandra', 'chandra.webp'], ['Mangal', 'mangala.webp'],
+  ['Budha', 'budha.webp'], ['Guru', 'guru.webp'], ['Shukra', 'shukra.webp'],
+  ['Shani', 'shani.webp'], ['Rahu', 'rahu.webp'], ['Ketu', 'ketu.webp'],
 ].map(([name, file]) => ({ name, image: `/images/planets/${file}` }));
 
 function RotatingMandala() {
@@ -29,12 +29,6 @@ function RotatingMandala() {
         fill="none"
         focusable="false"
       >
-        <defs>
-          {MANDALA_PETALS.map((angle, index) => {
-            const { x, y } = getPosition(angle);
-            return <clipPath key={angle} id={`planet-clip-${index}`}><circle cx={x} cy={y} r="13.5" /></clipPath>;
-          })}
-        </defs>
         <g stroke="var(--hero-mandala-color)" strokeWidth="0.7" opacity="var(--hero-mandala-opacity)">
           {MANDALA_RINGS.map((radius) => (
             <circle key={radius} r={radius} />
@@ -56,7 +50,7 @@ function RotatingMandala() {
         <g>
           {NAVAGRAHA.map((planet, index) => {
             const { x, y } = getPosition(MANDALA_PETALS[index]);
-            return <image key={planet.name} href={planet.image} x={x - 13.5} y={y - 13.5} width="27" height="27" preserveAspectRatio="xMidYMid meet" clipPath={`url(#planet-clip-${index})`} style={{ filter: 'none' }} />;
+            return <image key={planet.name} href={planet.image} x={x - 15} y={y - 15} width="30" height="30" preserveAspectRatio="xMidYMid meet" style={{ filter: 'none' }} />;
           })}
         </g>
       </svg>
@@ -88,18 +82,6 @@ export default function HeroSection() {
 
       <div className="container hero__container">
         <div className="hero__content">
-          <div className="badge badge--gold" style={{ marginBottom: '1.75rem' }}>
-            <span style={{
-              width: '6px',
-              height: '6px',
-              borderRadius: '50%',
-              background: 'var(--saffron)',
-              display: 'inline-block',
-              flexShrink: 0,
-            }} />
-            {t('hero.badge', 'Vedic Astrology & Spiritual Consultation')}
-          </div>
-
           <h1
             id="hero-heading"
             style={{

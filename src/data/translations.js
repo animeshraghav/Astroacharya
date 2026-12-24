@@ -107,7 +107,7 @@ export const translations = {
     contactSection: {
       tag: 'Get In Touch',
       heading: 'Seek Guidance from Dr. Vikas Kaushik',
-      subtitle: 'Consultations are scheduled in advance via direct telephone or WhatsApp messaging.',
+      subtitle: 'Contact us in advance to arrange a consultation.',
       callLabel: 'Telephone Consultation',
       waLabel: 'WhatsApp Messaging',
       hours: 'Consultation Hours: 10:00 AM – 7:00 PM (Mon – Sat)',
@@ -238,7 +238,7 @@ export const translations = {
     contactSection: {
       tag: 'परामर्श हेतु संपर्क',
       heading: 'डॉ. विकास कौशिक से परामर्श प्राप्त करें',
-      subtitle: 'परामर्श के लिए अग्रिम समय (Appointment) फोन या व्हाट्सएप के माध्यम से निर्धारित किया जाता है।',
+      subtitle: 'परामर्श के लिए समय निर्धारित करने हेतु पहले संपर्क करें।',
       callLabel: 'सीधा फोन परामर्श',
       waLabel: 'व्हाट्सएप संदेश',
       hours: 'परामर्श समय: प्रातः 10:00 से सायं 7:00 बजे (सोम - शनि)',

@@ -90,10 +90,13 @@
   72% { opacity: .7; }
   100% { transform: translate3d(4px, -42px, 0) scale(1.08) rotate(8deg); opacity: 0; }
 }
-@media (max-width: 400px) {
-  .vinyl-player { left: 10px; }
-  .vinyl-control { padding: 10px; }
-  .vinyl-turntable { width: 56px; height: 56px; }
+@media (max-width: 1279px) {
+  .vinyl-player { left: 8px; border-radius: 50%; }
+  .vinyl-control { padding: 4px; }
+  .vinyl-turntable { width: 40px; height: 40px; }
+  .vinyl-label { width: 16px; height: 16px; }
+  .vinyl-tonearm { height: 26px; width: 3px; }
+  .vinyl-notes { left: 28px; bottom: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vinyl-record { animation: none; }

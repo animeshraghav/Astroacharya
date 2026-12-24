@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // The pre-launch template uses demo forms and sample contact details.
+  async redirects() {
+    return [
+      { source: '/under-development', destination: '/contact', permanent: false },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
