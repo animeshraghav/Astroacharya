@@ -6,7 +6,29 @@
 }
 .panchang-page { padding-top: 72px; }
 .panchang-preview { border-block: 1px solid var(--border-subtle); }
-.panchang-preview .pan-explore { display: flex; width: fit-content; margin: 1.75rem auto 0; }
+.pan-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.75rem auto 0;
+}
+.pan-actions .btn {
+  padding: .95rem 1.75rem;
+  border-radius: 999px;
+  gap: .75rem;
+  font-size: 1rem;
+  text-wrap: balance;
+}
+.pan-muhurat svg { flex: none; }
+:lang(hi):is(.panchang-page, .panchang-preview) {
+  font-family: var(--font-deva), sans-serif;
+}
+:is(.panchang-page, .panchang-preview) :is(h1, h2, h3, button, .btn, .pan-moon strong, .pan-period strong):lang(hi) {
+  font-family: var(--font-deva), sans-serif;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
 
 .pan-overview {
   display: grid;
@@ -243,6 +265,8 @@
   .pan-period { padding: .875rem; }
 }
 @media (max-width: 680px) {
+  .pan-actions { flex-direction: column; align-items: center; gap: .75rem; }
+  .pan-actions .btn { width: min(100%, 22rem); font-size: .9375rem; padding: .85rem 1rem; min-height: 52px; }
   .pan-feature, .pan-upcoming > div, .panchang-details-grid { grid-template-columns: minmax(0, 1fr); }
   .panchang-preview-top :is(h1, h2) { font-size: 2rem; }
   .panchang-preview-top p { font-size: .875rem; }

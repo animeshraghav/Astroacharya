@@ -5,6 +5,7 @@ import Link from 'next/link';
 import ZodiacIcon from '@/components/ui/ZodiacIcon';
 import { useLanguage } from '@/context/LanguageContext';
 import { panchangElements } from '@/data/panchang';
+import { panchangName } from '@/data/panchangHindi.mjs';
 import { cities, currentPeriods, dateText, day, hindiSigns, midnight, timeText } from '@/lib/panchang.mjs';
 import { chooseCity } from './usePanchang';
 
@@ -18,7 +19,7 @@ const descriptions = {
 
 function Period({ slot, date, hindi, active }) {
   const [name, quality] = qualities[slot.name];
-  const clock = ms => timeText(ms, date).replace(' ', '\u00a0');
+  const clock = ms => timeText(ms, date, hindi).replace(' ', '\u00a0');
   return (
     <div className={'pan-period pan-' + quality} aria-current={active ? 'time' : undefined}>
       <strong>{hindi ? name : slot.name}</strong>
@@ -68,7 +69,7 @@ function Cycle({ reading, now, hindi }) {
   const angle = ms => (ms - origin) / day * 360;
   const hours = Math.round((set - rise) / 60000);
   const duration = n => Math.floor(n / 60) + (hindi ? ' घं ' : 'h ') + n % 60 + (hindi ? ' मि' : 'm');
-  const range = pair => pair ? pair.map(ms => timeText(ms)).join(' – ') : (hindi ? 'बुधवार को नहीं' : 'Omitted on Wednesday');
+  const range = pair => pair ? pair.map(ms => timeText(ms, date, hindi)).join(' – ') : (hindi ? 'बुधवार को नहीं' : 'Omitted on Wednesday');
   // Rings share the same midnight origin. The inner tracks may overlap in time.
   const arc = (pair, radius, thickness, color) => pair && (
     <circle cx="120" cy="120" r={radius} pathLength="360" fill="none" stroke={color}
@@ -95,8 +96,8 @@ function Cycle({ reading, now, hindi }) {
         </svg>
         <div>
           <small>{now != null ? (hindi ? 'अभी' : 'Local time') : (hindi ? 'दिन की अवधि' : 'Daylight')}</small>
-          <strong>{now != null ? timeText(now) : duration(hours)}</strong>
-          <small>IST</small>
+          <strong>{now != null ? timeText(now, date, hindi) : duration(hours)}</strong>
+          <small>{hindi ? 'भारतीय समय' : 'IST'}</small>
         </div>
       </div>
       <dl className="pan-legend">
@@ -121,7 +122,7 @@ function SkySummary({ reading, sky, live, hindi, preview }) {
         <div>
           <small>{hindi ? 'चंद्र राशि' : 'Moon sign'}</small>
           <strong>{hindi ? hindiSigns[sky.moon.index] : sky.moon.name}</strong>
-          <small>{hindi ? 'समाप्ति' : 'Until'} {timeText(sky.moon.until, reading.date)}</small>
+          <small>{hindi ? 'समाप्ति' : 'Until'} {timeText(sky.moon.until, reading.date, hindi)}</small>
         </div>
       </div>
       <div className="pan-sun">
@@ -132,7 +133,7 @@ function SkySummary({ reading, sky, live, hindi, preview }) {
               <path d={i ? 'M12 6l4 4 4-4' : 'M12 7l4-4 4 4'} />
             </svg>
             <span>{i ? (hindi ? 'सूर्यास्त' : 'Sunset') : (hindi ? 'सूर्योदय' : 'Sunrise')}</span>
-            <strong>{timeText(ms)}</strong>
+            <strong>{timeText(ms, reading.date, hindi)}</strong>
           </div>
         ))}
       </div>
@@ -143,8 +144,8 @@ function SkySummary({ reading, sky, live, hindi, preview }) {
           return (
             <Link key={name} className="panchang-element-mini" href={(preview ? '/panchang' : '') + '#' + name.toLowerCase()}>
               <span>{hindi ? label : name}</span>
-              <strong>{name === 'Tithi' && sky.paksha + ' '}{item.name}
-                {item.until && <small>{hindi ? 'समाप्ति' : 'Until'} {timeText(item.until, reading.date)}</small>}
+              <strong>{name === 'Tithi' && panchangName(sky.paksha, hindi) + ' '}{panchangName(item.name, hindi)}
+                {item.until && <small>{hindi ? 'समाप्ति' : 'Until'} {timeText(item.until, reading.date, hindi)}</small>}
               </strong>
             </Link>
           );
@@ -170,7 +171,7 @@ export default function PanchangOverview({ calendar, preview = false }) {
               {live || !date ? (hindi ? 'आज का' : 'Today’s') : (hindi ? 'दैनिक' : 'Daily')}{' '}
               <span>{hindi ? 'पंचांग' : 'Panchang'}</span>
             </Heading>
-            <p role="status">{reading ? dateText(reading.rise, hindi) : (hindi ? 'गणना जारी है…' : 'Calculating…')}<br />{city} · IST</p>
+            <p role="status">{reading ? dateText(reading.rise, hindi) : (hindi ? 'गणना जारी है…' : 'Calculating…')}<br />{panchangName(city, hindi)} · {hindi ? 'भारतीय मानक समय' : 'IST'}</p>
             {preview && (
               <label className="pan-city">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -178,7 +179,7 @@ export default function PanchangOverview({ calendar, preview = false }) {
                 </svg>
                 <span className="sr-only">{hindi ? 'शहर चुनें' : 'Panchang city'}</span>
                 <select value={city} onChange={event => chooseCity(event.target.value)}>
-                  {Object.keys(cities).map(name => <option key={name}>{name}</option>)}
+                  {Object.keys(cities).map(name => <option key={name} value={name}>{panchangName(name, hindi)}</option>)}
                 </select>
               </label>
             )}

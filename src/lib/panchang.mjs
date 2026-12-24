@@ -31,13 +31,16 @@ export const dateText = (ms, hindi = false) => new Date(ms).toLocaleDateString(h
   timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
 });
 
-export function timeText(ms, date) {
-  if (ms == null) return 'None this date';
+export function timeText(ms, date, hindi = false) {
+  if (ms == null) return hindi ? 'इस दिन नहीं' : 'None this date';
   const local = new Date(Math.round(ms / minute) * minute + 330 * minute);
   const hour = local.getUTCHours();
-  const clock = (hour % 12 || 12) + ':' + String(local.getUTCMinutes()).padStart(2, '0') + (hour < 12 ? ' am' : ' pm');
+  const minutes = String(local.getUTCMinutes()).padStart(2, '0');
+  const clock = hindi
+    ? String(hour).padStart(2, '0') + ':' + minutes
+    : (hour % 12 || 12) + ':' + minutes + (hour < 12 ? ' am' : ' pm');
   if (!date || indianDate(ms + 30000) === date) return clock;
-  return clock + ' · ' + local.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  return clock + ' · ' + local.toLocaleDateString(hindi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
 
 function positions(ms) {

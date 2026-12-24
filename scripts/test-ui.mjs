@@ -48,6 +48,26 @@ async function checkLayouts(page, routes, width) {
   console.log('Passed ' + routes.length + ' routes at ' + width + 'px');
 }
 
+async function checkMuhurat(page, section, city, hindi, datePattern) {
+  const container = page.locator(section);
+  const button = container.locator('.pan-muhurat');
+  await button.waitFor();
+  assert.match(await button.innerText(), hindi ? /अपना शुभ मुहूर्त जानें/ : /Explore Personalized Muhurat/);
+  const url = new URL(await button.getAttribute('href'));
+  const contact = new URL(await page.locator('.wa-float').getAttribute('href'));
+  assert.equal(url.origin, 'https://wa.me');
+  assert.equal(url.pathname, contact.pathname);
+  assert.equal(await button.getAttribute('target'), '_blank');
+  const message = url.searchParams.get('text');
+  assert.ok(message.includes(city));
+  assert.match(message, hindi ? /शुभ मुहूर्त/ : /personalized muhurat/);
+  if (datePattern) assert.match(message, datePattern);
+  if (hindi) {
+    assert.doesNotMatch(await container.innerText(), /[a-z]/i, 'Unexpected English text in Hindi Panchang');
+    assert.doesNotMatch(message, /[a-z]/i);
+  }
+}
+
 async function checkInteractions(page, mobile) {
   await page.goto('/');
   const palette = await page.evaluate(() => {
@@ -124,9 +144,16 @@ async function checkInteractions(page, mobile) {
   await page.locator('.pan-city select').selectOption('Mumbai');
   await page.locator('.panchang-preview-top p').filter({ hasText: 'Mumbai' }).waitFor();
   assert.notEqual(await page.locator('.pan-sun').innerText(), beforeCity);
+  await checkMuhurat(page, '#panchang', 'Mumbai', false);
+  await page.locator('.astro-header__language').click();
+  await page.locator('html[lang="hi-IN"]').waitFor();
+  await checkMuhurat(page, '#panchang', 'मुंबई', true);
   await page.locator('.pan-explore').click();
   await page.locator('.pan-grid [aria-current="time"]').waitFor();
   assert.equal(await page.inputValue('#panchang-city'), 'Mumbai');
+  await checkMuhurat(page, '.panchang-page', 'मुंबई', true);
+  await page.locator('.astro-header__language').click();
+  await page.locator('html[lang="en-IN"]').waitFor();
   assert.equal(await page.locator('.pan-grid [aria-current="time"]').textContent(), await page.locator('.panchang-calendar .pan-status .pan-period').textContent());
   await page.goto('/');
   await page.locator('.faq-trigger').first().click();
@@ -144,6 +171,15 @@ async function checkInteractions(page, mobile) {
   await page.getByText('Next day', { exact: false }).click();
   assert.equal(await page.inputValue('#panchang-date'), '2028-02-29');
   assert.equal(await page.inputValue('#panchang-city'), 'Gaya');
+  await checkMuhurat(page, '.panchang-page', 'Gaya', false, /29 February 2028/);
+  await page.locator('.astro-header__language').click();
+  await page.locator('html[lang="hi-IN"]').waitFor();
+  assert.equal(await page.inputValue('#panchang-date'), '2028-02-29');
+  assert.equal(await page.inputValue('#panchang-city'), 'Gaya');
+  await page.locator('.panchang-faq .faq-trigger').first().click();
+  await checkMuhurat(page, '.panchang-page', 'गया', true, /29 फ़?रवरी 2028/);
+  await page.locator('.astro-header__language').click();
+  await page.locator('html[lang="en-IN"]').waitFor();
 
   assert.equal(await page.locator('.panchang-live').count(), 0);
   assert.equal(await page.locator('.pan-grid [aria-current="time"]').count(), 0);
@@ -162,6 +198,16 @@ async function checkInteractions(page, mobile) {
   await page.locator('.panchang-search button').click();
   await page.getByText('Adhika Jyeshtha').first().waitFor();
   await page.getByText('None this date').first().waitFor();
+  await page.locator('.astro-header__language').click();
+  await page.locator('html[lang="hi-IN"]').waitFor();
+  await page.getByText('अधिक ज्येष्ठ').first().waitFor();
+  await page.getByText('इस दिन नहीं').first().waitFor();
+  await page.fill('#panchang-date', '2026-11-08');
+  await page.getByRole('button', { name: 'पंचांग देखें', exact: true }).click();
+  await page.locator('.panchang-observances').filter({ hasText: 'दीपावली' }).waitFor();
+  await checkMuhurat(page, '.panchang-page', 'नई दिल्ली', true, /8 नवंबर 2026/);
+  await page.locator('.astro-header__language').click();
+  await page.locator('html[lang="en-IN"]').waitFor();
   await page.getByRole('button', { name: 'Gaya', exact: true }).click();
   await page.getByRole('button', { name: 'Today', exact: true }).click();
   await page.locator('.panchang-live').waitFor();

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateDay, cities, currentPeriods, day, indianDate, midnight, skyAt, timeText } from '../src/lib/panchang.mjs';
+import { monthName, panchangName } from '../src/data/panchangHindi.mjs';
 
 // New Delhi reference dates from Drik Panchang's daily almanac. Allow for
 // differences in the ephemeris, location and minute rounding.
@@ -99,5 +100,24 @@ test('Choghadiya segments are contiguous across all weekdays and cities', () => 
         assert.ok(active[0].start <= ms && ms < active[0].end);
       }
     }
+  }
+});
+
+test('Hindi labels cover Panchang values and distinguish lunar months from nakshatras', () => {
+  assert.equal(monthName('Adhika Jyeshtha', true), 'अधिक ज्येष्ठ');
+  assert.equal(panchangName('Jyeshtha', true), 'ज्येष्ठा');
+  assert.equal(monthName('Magha', true), 'माघ');
+  assert.equal(panchangName('Magha', true), 'मघा');
+  assert.equal(timeText(null, undefined, true), 'इस दिन नहीं');
+  assert.match(timeText(midnight('2026-12-25'), '2026-12-24', true), /^00:00 · 25 दिस/);
+  const check = name => {
+    assert.doesNotMatch(panchangName(name, true), /[a-z]/i, name);
+    assert.equal(panchangName(name, false), name);
+  };
+  Object.keys(cities).forEach(check);
+  for (let i = 0; i < 70; i++) {
+    const sky = skyAt(midnight('2026-01-01') + i * day / 2);
+    [sky.tithi, sky.yoga, sky.nakshatra, sky.karana, sky.moon].forEach(item => check(item.name));
+    check(sky.paksha);
   }
 });
