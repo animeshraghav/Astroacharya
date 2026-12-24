@@ -14,20 +14,8 @@ export const metadata = {
 export default function PanchangPage() {
   return (
     <div className="panchang-page">
-      <section className="panchang-hero">
-        <div className="container">
-          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Panchang' }]} />
-          <div className="panchang-hero-content">
-            <div>
-              <span className="section-eyebrow">Ancient wisdom · Everyday living</span>
-              <h1>Discover the rhythm<br />of your day. <span>Panchang</span></h1>
-              <p>Your guide to the Hindu calendar: tithi, nakshatra, yoga, karana and the traditional timings that shape daily observances.</p>
-            </div>
-            <div className="panchang-emblem" aria-hidden="true"><span>☀</span><small>पंचांग</small></div>
-          </div>
-        </div>
-      </section>
       <div className="container panchang-body">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Panchang' }]} />
         <PanchangCalendar />
         <section className="panchang-learn" aria-labelledby="elements-heading">
           <span className="section-eyebrow">Understand your Panchang</span>

@@ -22,7 +22,7 @@ async function checkLayouts(page, routes, width) {
       }
 
       for (const el of document.querySelectorAll(
-        '.container, .astro-header__inner, .site-footer__services, .detail-layout, .prose, .card, .btn, .panchang-sky-card, .panchang-live, .panchang-element-mini, .horoscope-signs, .horoscope-sign, .horoscope-reading, .panchang-detail-list'
+        '.container, .astro-header__inner, .site-footer__services, .detail-layout, .prose, .card, .btn, .pan-overview, .pan-period, .pan-dial, .pan-legend, .pan-grid, .pan-sky, .panchang-element-mini, .horoscope-signs, .horoscope-sign, .horoscope-reading, .panchang-detail-list'
       )) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth + 2) {
           problems.push(el.className + ' overflows by ' + (el.scrollWidth - el.clientWidth));
@@ -118,7 +118,17 @@ async function checkInteractions(page, mobile) {
     await page.locator('.astro-header__language').click();
     await page.locator(lang === 'hi' ? 'html[lang="en-IN"]' : 'html[lang="hi-IN"]').waitFor();
   }
-  assert.equal(await page.locator('.panchang-preview-note strong').count(), 3);
+  assert.equal(await page.locator('.pan-upcoming .pan-period').count(), 3);
+  assert.equal(await page.locator('.panchang-live .panchang-element-mini').count(), 5);
+  const beforeCity = await page.locator('.pan-sun').innerText();
+  await page.locator('.pan-city select').selectOption('Mumbai');
+  await page.locator('.panchang-preview-top p').filter({ hasText: 'Mumbai' }).waitFor();
+  assert.notEqual(await page.locator('.pan-sun').innerText(), beforeCity);
+  await page.locator('.pan-explore').click();
+  await page.locator('.pan-grid [aria-current="time"]').waitFor();
+  assert.equal(await page.inputValue('#panchang-city'), 'Mumbai');
+  assert.equal(await page.locator('.pan-grid [aria-current="time"]').textContent(), await page.locator('.panchang-calendar .pan-status .pan-period').textContent());
+  await page.goto('/');
   await page.locator('.faq-trigger').first().click();
   await page.locator('.faq-content.open[aria-hidden="false"]').waitFor();
   await page.locator('.faq-trigger').nth(1).click();
@@ -136,10 +146,22 @@ async function checkInteractions(page, mobile) {
   assert.equal(await page.inputValue('#panchang-city'), 'Gaya');
 
   assert.equal(await page.locator('.panchang-live').count(), 0);
+  assert.equal(await page.locator('.pan-grid [aria-current="time"]').count(), 0);
+  assert.equal(await page.locator('.pan-grid .pan-period').count(), 8);
+  for (const name of ['Night', 'Previous night', 'Day']) {
+    const tab = page.getByRole('button', { name, exact: true });
+    const old = await page.locator('.pan-grid').innerText();
+    await tab.click();
+    assert.equal(await tab.getAttribute('aria-pressed'), 'true');
+    assert.notEqual(await page.locator('.pan-grid').innerText(), old);
+  }
+  await page.getByText('Next day', { exact: false }).click();
+  await page.locator('.pan-legend').filter({ hasText: 'Omitted on Wednesday' }).waitFor();
   await page.fill('#panchang-date', '2026-05-22');
   await page.selectOption('#panchang-city', 'New Delhi');
   await page.locator('.panchang-search button').click();
   await page.getByText('Adhika Jyeshtha').first().waitFor();
+  await page.getByText('None this date').first().waitFor();
   await page.getByRole('button', { name: 'Gaya', exact: true }).click();
   await page.getByRole('button', { name: 'Today', exact: true }).click();
   await page.locator('.panchang-live').waitFor();
@@ -184,6 +206,8 @@ try {
     assert.equal(await page.inputValue('#panchang-date'), '2026-12-25');
     await page.clock.fastForward(86400000);
     await page.waitForFunction(() => document.querySelector('#panchang-date').value === '2026-12-26');
+    assert.equal(await page.getByRole('button', { name: 'Previous night', exact: true }).getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.pan-grid [aria-current="time"]').count(), 1);
     console.log('Passed automatic IST date changes');
     await page.close();
   }

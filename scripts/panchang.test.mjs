@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculateDay, cities, day, indianDate, midnight, skyAt, timeText } from '../src/lib/panchang.mjs';
+import { calculateDay, cities, currentPeriods, day, indianDate, midnight, skyAt, timeText } from '../src/lib/panchang.mjs';
 
 // New Delhi reference dates from Drik Panchang's daily almanac. Allow for
 // differences in the ephemeris, location and minute rounding.
@@ -61,5 +61,43 @@ test('all cities, leap day, IST midnight and supported year boundaries', () => {
       sunrises.add(d.rise);
     }
     assert.equal(sunrises.size, 14);
+  }
+});
+
+test('Choghadiya follows the weekday, changes at sunrise and spans the whole night', () => {
+  const d = calculateDay('2026-12-24', 'New Delhi');
+  const { daylight, night } = d.choghadiya;
+  assert.deepEqual(daylight.map(p => p.name), 'Shubh Rog Udveg Char Labh Amrit Kaal Shubh'.split(' '));
+  assert.deepEqual(night.map(p => p.name), 'Amrit Char Rog Kaal Labh Udveg Shubh Amrit'.split(' '));
+  assert.equal(daylight[0].start, d.rise);
+  assert.equal(night[0].start, d.set);
+  assert.equal(night.at(-1).end, d.nextRise);
+  assert.equal(currentPeriods(d, d.rise - 1)[1], daylight[0]);
+  assert.equal(currentPeriods(d, d.rise)[0], daylight[0]);
+  assert.equal(currentPeriods(d, d.set)[0], night[0]);
+  assert.equal(currentPeriods(d, night[0].end)[0], night[1]);
+  const tomorrow = calculateDay('2026-12-25', 'New Delhi');
+  assert.deepEqual(tomorrow.choghadiya.previousNight, night);
+  assert.deepEqual(currentPeriods(d, d.nextRise - 1).slice(1), tomorrow.choghadiya.daylight.slice(0, 3));
+});
+
+test('Choghadiya segments are contiguous across all weekdays and cities', () => {
+  for (const city of Object.keys(cities)) {
+    for (let i = 0; i < 7; i++) {
+      const date = indianDate(midnight('2026-12-27') + i * day);
+      const d = calculateDay(date, city);
+      const { previousNight, daylight, night, tomorrow } = d.choghadiya;
+      const slots = [...previousNight, ...daylight, ...night, ...tomorrow];
+      assert.equal(slots.length, 32);
+      slots.forEach((slot, j) => {
+        assert.ok(slot.name && slot.start < slot.end);
+        if (j) assert.equal(slots[j - 1].end, slot.start);
+      });
+      for (const ms of [midnight(date), midnight(date) + day - 1]) {
+        const active = currentPeriods(d, ms);
+        assert.equal(active.length, 4);
+        assert.ok(active[0].start <= ms && ms < active[0].end);
+      }
+    }
   }
 });

@@ -144,6 +144,29 @@ function observances(sky, calendar, evening, noon, moonrise) {
   return names;
 }
 
+// Each day and night has eight equal parts. The weekday changes at sunrise.
+// The first period at night belongs to the fifth weekday counting from today.
+const firstPeriod = ['Udveg', 'Amrit', 'Rog', 'Labh', 'Shubh', 'Char', 'Kaal'];
+const dayOrder = ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'];
+const nightOrder = ['Shubh', 'Amrit', 'Char', 'Rog', 'Kaal', 'Labh', 'Udveg'];
+
+function choghadiya(start, end, weekday, night = false) {
+  const order = night ? nightOrder : dayOrder;
+  const first = order.indexOf(firstPeriod[(weekday + (night ? 4 : 0)) % 7]);
+  const edge = i => Math.round(start + (end - start) * i / 8);
+  return Array.from({ length: 8 }, (_, i) => ({
+    name: order[(first + i) % 7], start: edge(i), end: edge(i + 1),
+  }));
+}
+
+export function currentPeriods(reading, ms) {
+  const { previousNight, daylight, night, tomorrow } = reading.choghadiya;
+  const all = [...previousNight, ...daylight, ...night, ...tomorrow];
+  const index = all.findIndex(slot => ms >= slot.start && ms < slot.end);
+  if (index < 0) return [];
+  return all.slice(index, index + 4);
+}
+
 export function calculateDay(date, city) {
   const start = midnight(date);
   const observer = new Observer(...cities[city], 0);
@@ -158,6 +181,7 @@ export function calculateDay(date, city) {
   const rise = event('Sun', 1);
   const set = event('Sun', -1);
   const nextRise = event('Sun', 1, start + day);
+  const nextSet = event('Sun', -1, start + day);
   const previousSet = event('Sun', -1, start - day);
   const weekday = new Date(start + day / 2).getUTCDay();
   const sky = skyAt(rise);
@@ -169,6 +193,12 @@ export function calculateDay(date, city) {
     moonrise, moonset: event('Moon', -1),
     calendar,
     periods: periods(weekday, rise, set, previousSet, nextRise),
+    choghadiya: {
+      previousNight: choghadiya(previousSet, rise, weekday - 1, true),
+      daylight: choghadiya(rise, set, weekday),
+      night: choghadiya(set, nextRise, weekday, true),
+      tomorrow: choghadiya(nextRise, nextSet, weekday + 1),
+    },
     observances: observances(sky, calendar, tithiAt(set), tithiAt((rise + set) / 2), moonrise && tithiAt(moonrise)),
   };
 }

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { cities, dateText, day, indianDate, midnight, timeText } from '@/lib/panchang.mjs';
+import { cities, day, indianDate, midnight, timeText } from '@/lib/panchang.mjs';
 import { chooseCity, useCalendar } from './usePanchang';
+import PanchangOverview, { Choghadiya } from './PanchangOverview';
 
 function Details({ heading, rows, note, green }) {
   return (
@@ -18,20 +19,13 @@ function Details({ heading, rows, note, green }) {
 }
 
 function Reading({ reading }) {
-  const { sky, calendar, rise, set, moonrise, moonset, periods, date, observances } = reading;
+  const { sky, calendar, rise, moonrise, moonset, periods, date, observances } = reading;
   const clock = ms => timeText(ms, date);
   const interval = pair => pair ? pair.map(clock).join(' – ') : 'Omitted on Wednesday';
   const ending = item => <>{item.name}<small>until {clock(item.until)}</small></>;
 
   return (
     <>
-      <div className="panchang-sky-grid">
-        {[['☀', 'Sunrise', rise], ['☼', 'Sunset', set], ['☾', 'Moonrise', moonrise], ['◐', 'Moonset', moonset]].map(([icon, label, ms]) => (
-          <div key={label} className="panchang-card panchang-sky-card">
-            <span aria-hidden="true">{icon}</span><div><h3>{label}</h3><p>{clock(ms)}</p></div>
-          </div>
-        ))}
-      </div>
       <div className="panchang-details-grid">
         <Details heading="Panchang at sunrise" note="Ending times in IST" rows={[
           ['Tithi', ending(sky.tithi)], ['Nakshatra', ending(sky.nakshatra)],
@@ -42,6 +36,7 @@ function Reading({ reading }) {
           ['Month (Amanta)', calendar.amanta], ['Month (Purnimanta)', calendar.purnimanta],
           ['Vikram Samvat', calendar.vikram], ['Shaka Samvat', calendar.shaka],
           ['Sun sign', sky.sun], ['Moon sign', ending(sky.moon)],
+          ['Moonrise', clock(moonrise)], ['Moonset', clock(moonset)],
         ]} />
         <Details heading="Auspicious timings" note="Shubh Muhurat" green rows={[
           ['Brahma Muhurat', interval(periods.brahma)], ['Abhijit Muhurat', interval(periods.abhijit)],
@@ -72,7 +67,8 @@ function Reading({ reading }) {
 
 export default function PanchangCalendar() {
   const [selectedDate, setSelectedDate] = useState('');
-  const { today, now, sky, city, date, reading } = useCalendar(selectedDate);
+  const calendar = useCalendar(selectedDate);
+  const { today, now, city, date, reading } = calendar;
   const [reset, setReset] = useState(0);
 
   function choose(nextDate, nextCity) {
@@ -110,25 +106,8 @@ export default function PanchangCalendar() {
         <button type="button" disabled={!today} onClick={() => choose(today, city)}>Today</button>
         <button type="button" disabled={!date || date >= '2100-12-31'} onClick={() => shiftDay(1)}>Next day →</button>
       </div>
-      <div className="panchang-date-heading">
-        <div role="status">
-          <span className="section-eyebrow">Daily Panchang</span>
-          <h2 id="daily-panchang-heading">{reading ? dateText(reading.rise) : 'Calculating Panchang…'}</h2>
-          <p>{city}, India · Indian Standard Time (UTC +05:30)</p>
-        </div>
-        {reading && date === today && <span className="panchang-status">Now · {timeText(now)} IST</span>}
-      </div>
-      {reading && date === today && (
-        <div className="panchang-live">
-          {[['Tithi', sky.tithi], ['Nakshatra', sky.nakshatra], ['Yoga', sky.yoga], ['Karana', sky.karana]].map(([label, item]) => (
-            <div key={label}>
-              <small>{label} now</small>
-              <strong>{label === 'Tithi' ? sky.paksha + ' ' : ''}{item.name}</strong>
-              <small>until {timeText(item.until, date)}</small>
-            </div>
-          ))}
-        </div>
-      )}
+      <PanchangOverview calendar={calendar} />
+      {reading && <Choghadiya key={date + city} reading={reading} now={date === today ? now : null} />}
       {reading && <Reading reading={reading} />}
       <div className="panchang-cities">
         <h3>Explore Panchang by city</h3>
