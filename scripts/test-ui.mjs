@@ -22,7 +22,7 @@ async function checkLayouts(page, routes, width) {
       }
 
       for (const el of document.querySelectorAll(
-        '.container, .astro-header__inner, .site-footer__services, .detail-layout, .prose, .card, .btn, .panchang-sky-card, .panchang-live, .panchang-element-mini, .horoscope-reading, .panchang-detail-list'
+        '.container, .astro-header__inner, .site-footer__services, .detail-layout, .prose, .card, .btn, .panchang-sky-card, .panchang-live, .panchang-element-mini, .horoscope-signs, .horoscope-sign, .horoscope-reading, .panchang-detail-list'
       )) {
         if (el.clientWidth && el.scrollWidth > el.clientWidth + 2) {
           problems.push(el.className + ' overflows by ' + (el.scrollWidth - el.clientWidth));
@@ -89,12 +89,35 @@ async function checkInteractions(page, mobile) {
 
   await page.getByRole('button', { name: 'Gemini', exact: true }).click();
   await page.locator('#horoscope-reading h3').filter({ hasText: /Gemini/ }).waitFor();
-  const readings = new Set();
-  for (const button of await page.locator('.horoscope-sign').all()) {
-    await button.click();
-    readings.add(await page.locator('#horoscope-reading p').first().innerText());
+  const picker = page.locator('.horoscope-sign');
+  assert.equal(await picker.count(), 12);
+  assert.equal(await page.locator('.horoscope-section :is(progress, [role="progressbar"])').count(), 0);
+  for (const lang of ['en', 'hi']) {
+    const readings = new Set();
+    const views = new Set();
+    for (const button of await picker.all()) {
+      await button.click();
+      const label = (await button.innerText()).trim();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#horoscope-reading h3').innerText(), label);
+      const view = await button.locator('svg').getAttribute('viewBox');
+      assert.equal(await page.locator('.horoscope-identity svg').getAttribute('viewBox'), view);
+      views.add(view);
+      assert.equal(await page.locator('.horoscope-topic h4').count(), 4);
+      readings.add(await page.locator('#horoscope-reading p').first().innerText());
+      const link = new URL(await page.locator('.horoscope-cta').getAttribute('href'));
+      const contact = new URL(await page.locator('.wa-float').getAttribute('href'));
+      assert.equal(link.origin, 'https://wa.me');
+      assert.equal(link.pathname, contact.pathname);
+      const message = link.searchParams.get('text');
+      assert.ok(message.includes(label));
+      assert.match(message, lang === 'hi' ? /व्यक्तिगत राशिफल/ : /personalized horoscope/);
+    }
+    assert.equal(views.size, 12);
+    assert.equal(readings.size, 12);
+    await page.locator('.astro-header__language').click();
+    await page.locator(lang === 'hi' ? 'html[lang="en-IN"]' : 'html[lang="hi-IN"]').waitFor();
   }
-  assert.equal(readings.size, 12);
   assert.equal(await page.locator('.panchang-preview-note strong').count(), 3);
   await page.locator('.faq-trigger').first().click();
   await page.locator('.faq-content.open[aria-hidden="false"]').waitFor();

@@ -35,6 +35,71 @@ const weekdayPrompts = [
   ['Set aside time for a responsibility you have postponed.', 'टाली गई ज़िम्मेदारी के लिए समय निकालें।'],
 ];
 
+// Symbolic associations of each birth sign's ruler. These are separate from
+// the calculated transits and aren't predictions or numerical ratings.
+const rulers = {
+  mars: [9, 'Coral', 'मूंगा', '#ed6554', 'Om Mangalaya Namah', 'ॐ मंगलाय नमः'],
+  venus: [6, 'Rose', 'गुलाबी', '#eb90ad', 'Om Shukraya Namah', 'ॐ शुक्राय नमः'],
+  mercury: [5, 'Green', 'हरा', '#43a578', 'Om Budhaya Namah', 'ॐ बुधाय नमः'],
+  moon: [2, 'Pearl white', 'मोती जैसा सफ़ेद', '#fffdf2', 'Om Somaya Namah', 'ॐ सोमाय नमः'],
+  sun: [1, 'Gold', 'सुनहरा', '#f1b627', 'Om Suryaya Namah', 'ॐ सूर्याय नमः'],
+  jupiter: [3, 'Yellow', 'पीला', '#fadc34', 'Om Gurave Namah', 'ॐ गुरवे नमः'],
+  saturn: [8, 'Indigo', 'नील', '#474894', 'Om Shanaishcharaya Namah', 'ॐ शनैश्चराय नमः'],
+};
+const signRulers = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter'];
+
+// Mood, work, wellbeing and relationships for each transiting lunar house.
+const dailyGuidance = [
+  [
+    ['Independent', 'Choose a task you can finish without waiting for approval.', 'Leave a little space between commitments to catch your breath.', 'Tell someone what you would enjoy doing together today.'],
+    ['स्वतंत्र', 'ऐसा काम चुनें जिसे पूरा करने के लिए मंज़ूरी का इंतज़ार न करना पड़े।', 'दो कामों के बीच थोड़ा समय अपने लिए रखें।', 'किसी अपने को बताएं कि आज आप उनके साथ क्या करना चाहेंगे।'],
+  ],
+  [
+    ['Grounded', 'Check the total cost of a purchase, including any recurring fees.', 'Give your next meal your full attention. Leave your phone aside.', 'A kind word about an everyday favour can mean a lot at home.'],
+    ['स्थिर', 'खरीदारी से पहले नियमित शुल्क समेत पूरी कीमत देख लें।', 'खाना खाते समय फ़ोन अलग रखकर भोजन का आनंद लें।', 'घर में किसी की छोटी सी मदद के लिए दिल से धन्यवाद कहें।'],
+  ],
+  [
+    ['Curious', 'Put the key question at the top of your next work message.', 'A change of scenery between tasks may feel refreshing.', 'Send a voice note to a friend you rarely get to see.'],
+    ['जिज्ञासु', 'काम से जुड़े अगले संदेश की शुरुआत अपने मुख्य सवाल से करें।', 'दो कामों के बीच थोड़ी देर खुली हवा में समय बिताएं।', 'जिस दोस्त से कम मिलना होता है उसे अपनी आवाज़ में संदेश भेजें।'],
+  ],
+  [
+    ['Reflective', 'Review a household expense with everyone who shares it.', 'Create a quiet spot at home where you can unwind this evening.', 'Ask a family member to tell you a story from their childhood.'],
+    ['चिंतनशील', 'घर का कोई साझा खर्च सबके साथ बैठकर देखें।', 'शाम के आराम के लिए घर में एक शांत जगह बनाएं।', 'परिवार के किसी सदस्य से उनके बचपन की कहानी सुनें।'],
+  ],
+  [
+    ['Playful', 'Try a small version of a creative idea before buying supplies.', 'Make room for an activity you enjoy just for the fun of it.', 'Surprise someone with a favourite song or an old photo.'],
+    ['खुशमिज़ाज', 'सामान खरीदने से पहले अपने विचार को छोटे स्तर पर आज़माएं।', 'कुछ समय ऐसा काम करें जो आपको बस खुशी देता है।', 'किसी अपने को उनका पसंदीदा गीत या पुरानी तस्वीर भेजें।'],
+  ],
+  [
+    ['Practical', 'Group small errands together and check one pending bill.', 'Block out a break in your calendar before the day fills up.', 'Take care of a shared chore without waiting to be asked.'],
+    ['व्यावहारिक', 'छोटे काम साथ निपटाएं और एक बकाया बिल देख लें।', 'दिन व्यस्त होने से पहले आराम का समय तय कर लें।', 'बिना कहे घर का कोई साझा काम पूरा करें।'],
+  ],
+  [
+    ['Cooperative', 'Agree on a deadline and budget before dividing up the work.', 'Invite a friend to join you for a gentle walk or a quiet break.', 'Let the other person choose the plan for your next evening together.'],
+    ['सहयोगी', 'काम बांटने से पहले समय और बजट पर सहमति बनाएं।', 'किसी मित्र को साथ टहलने या सुकून से बैठने के लिए बुलाएं।', 'अगली मुलाकात की योजना अपने साथी को बनाने दें।'],
+  ],
+  [
+    ['Observant', 'Reconcile a shared expense while the details are still fresh.', 'Give yourself a quiet moment after a demanding conversation.', 'Ask before sharing something a friend told you in confidence.'],
+    ['सजग', 'साझा खर्च का हिसाब तब कर लें जब सारी बातें याद हों।', 'कठिन बातचीत के बाद कुछ पल शांति से बिताएं।', 'मित्र की निजी बात साझा करने से पहले उनकी अनुमति लें।'],
+  ],
+  [
+    ['Inquisitive', 'Ask an experienced colleague to show you how they approach a difficult task.', 'Take a screen break with a few pages of a book you enjoy.', 'Ask someone close about a place they would love to visit.'],
+    ['खोजी', 'किसी अनुभवी सहकर्मी से कठिन काम करने का उनका तरीका जानें।', 'स्क्रीन से विराम लेकर अपनी पसंद की किताब के कुछ पन्ने पढ़ें।', 'किसी अपने से पूछें कि वह कहां घूमना चाहेंगे।'],
+  ],
+  [
+    ['Focused', 'Keep a record of a recent achievement for your next work review.', 'Choose a clear stopping time so your evening stays yours.', 'Celebrate a small milestone with someone who supported you.'],
+    ['एकाग्र', 'अगली समीक्षा के लिए अपनी हाल की उपलब्धि लिख लें।', 'काम खत्म करने का समय तय करें ताकि शाम अपने लिए बची रहे।', 'जिसने आपका साथ दिया उसके साथ छोटी सी सफलता मनाएं।'],
+  ],
+  [
+    ['Sociable', 'Introduce two people who could help each other with a project.', 'Balance time with friends with a few minutes of solitude.', 'Include someone who has been quiet in a group conversation.'],
+    ['मिलनसार', 'दो ऐसे लोगों का परिचय कराएं जो काम में एक-दूसरे की मदद कर सकें।', 'दोस्तों के साथ समय बिताने के बाद कुछ पल अकेले भी रहें।', 'समूह में शांत बैठे व्यक्ति को भी बातचीत में शामिल करें।'],
+  ],
+  [
+    ['Introspective', 'Look over recurring payments for services you no longer use.', 'Silence nonessential alerts when you settle in for the evening.', 'If you need some time alone, say when you would like to reconnect.'],
+    ['अंतर्मुखी', 'जिन सेवाओं का अब उपयोग नहीं करते उनके नियमित भुगतान देखें।', 'शाम के आराम के समय गैरज़रूरी सूचनाएं बंद कर दें।', 'अगर अकेले समय चाहिए तो बता दें कि दोबारा कब बात करेंगे।'],
+  ],
+];
+
 export function horoscope(sky, signId, now, hindi) {
   const birth = signs.findIndex(name => name.toLowerCase() === signId);
   const house = (sky.moon.index - birth + 12) % 12;
@@ -42,7 +107,12 @@ export function horoscope(sky, signId, now, hindi) {
   const weekday = new Date(now + 330 * 60000).getUTCDay();
   const offset = hindi ? 2 : 0;
   const theme = solarThemes[solar][Number(hindi)];
+  const [mood, career, wellbeing, love] = dailyGuidance[house][Number(hindi)];
+  const [number, color, colorHi, swatch, mantra, mantraHi] = rulers[signRulers[birth]];
   return {
+    mood, career, wellbeing, love, number, swatch,
+    color: hindi ? colorHi : color,
+    mantra: hindi ? mantraHi : mantra,
     house: house + 1,
     focus: lunarHouses[house][offset],
     reading: lunarHouses[house][offset + 1],
