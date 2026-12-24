@@ -1,4 +1,5 @@
 import { Playfair_Display, Inter, Noto_Sans_Devanagari } from 'next/font/google';
+import './tailwind.css';
 import './globals.css';
 import { siteConfig } from '@/config/site';
 import Header from '@/components/layout/Header';

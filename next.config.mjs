@@ -11,7 +11,7 @@ const nextConfig = {
   reactCompiler: true,
   turbopack: {
     rules: {
-      "globals.css": {
+      "tailwind.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

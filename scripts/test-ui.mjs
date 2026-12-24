@@ -50,6 +50,11 @@ async function checkLayouts(page, routes, width) {
 
 async function checkInteractions(page, mobile) {
   await page.goto('/');
+  const palette = await page.evaluate(() => {
+    const styles = getComputedStyle(document.documentElement);
+    return ['--orange-surface', '--saffron-dark'].map(key => styles.getPropertyValue(key).trim().toLowerCase());
+  });
+  assert.deepEqual(palette, ['#ff4500', '#e6821a'], 'Original brand colours');
   const menu = page.locator('.astro-header__hamburger');
   if (mobile) {
     await menu.tap();
